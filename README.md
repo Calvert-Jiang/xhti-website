@@ -28,6 +28,15 @@ python3 -m http.server 8791 --directory site
 
 然后打开 `http://localhost:8791` 喵～
 
+## 发布
+
+```bash
+tools/deploy.sh
+```
+
+- Cloudflare Pages 项目：`xhti-website`，地址 `https://xhti-website.pages.dev`（国内打不开，国内走 EdgeOne）喵～
+- 正式域名 `xhti.com.cn` 由腾讯 EdgeOne 回源到 `xhti-website.pages.dev`（回源 Host 同源站），和 Xenon 的做法一样喵～
+
 ## 注意
 
 - 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
