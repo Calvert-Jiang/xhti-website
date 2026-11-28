@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F6F3">
 <title>星晖科创 XHTI — 以星为引，做长久的事</title>
-<meta name="description" content="星晖科创 XHTI 创立于 2024 年，旗下有虚拟金融机构 Xenon，XHTI Tool 和星晖视频正在筹备中。">
+<meta name="description" content="星晖科创 XHTI 是创立于 2024 年的工作室，专注科技与创新。旗下有虚拟金融机构 Xenon，XHTI Tool 和星晖视频正在筹备中。">
 <link rel="canonical" href="https://xhti.com.cn/">
 <link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星晖科创 XHTI">
 <meta property="og:title" content="星晖科创 XHTI — 以星为引，做长久的事">
-<meta property="og:description" content="虚拟金融机构 Xenon、实用工具 XHTI Tool 和星晖视频。Since 2024。">
+<meta property="og:description" content="星晖科创工作室：虚拟金融机构 Xenon、XHTI Tool 和星晖视频。Since 2024。">
 <meta property="og:url" content="https://xhti.com.cn/">
 <meta property="og:image" content="https://xhti.com.cn/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"星晖科创 XHTI","alternateName":"Xinghui Technology Innovation","url":"https://xhti.com.cn/","logo":"https://xhti.com.cn/apple-touch-icon.png","foundingDate":"2024"}
+{"@context":"https://schema.org","@type":"Organization","name":"星晖科创 XHTI","alternateName":"Xinghui Technology Innovation","url":"https://xhti.com.cn/","logo":"https://xhti.com.cn/apple-touch-icon.png","foundingDate":"2024","email":"support@xhti.com.cn"}
 </script>
 <style>
   /* 星晖科创官网：暖白底 + 宋体标题，首屏直接展示 Xenon，每段一个小线条图标，FAQ 收尾喵～ */
@@ -174,18 +174,6 @@
   .belief h3 { font-size: 1.25rem; margin: 14px 0 6px; }
   .belief p { color: var(--mute); }
 
-  /* FAQ：展开时高度平滑变化（grid 行从 0fr 到 1fr）喵～ */
-  .faq { max-width: 760px; margin: 48px auto 0; }
-  .qa { border-top: 1px solid var(--line); }
-  .qa:last-child { border-bottom: 1px solid var(--line); }
-  .qa button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; text-align: left; font-size: 1.0625rem; font-weight: 500; }
-  .qa button svg { width: 18px; height: 18px; flex: none; color: var(--mute); transition: transform .3s var(--ease-out); }
-  .qa button[aria-expanded="true"] svg { transform: rotate(45deg); }
-  .qa .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease-out); }
-  .qa .ans > div { overflow: hidden; }
-  .qa .ans p { color: var(--mute); padding-bottom: 20px; max-width: 40em; }
-  .qa button[aria-expanded="true"] + .ans { grid-template-rows: 1fr; }
-
   /* 结尾一块深蓝，放完整标志喵～ */
   .closing { background: var(--navy); color: var(--white); border-radius: 28px; padding: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-bottom: clamp(56px, 8vw, 96px); }
   .closing h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.25; }
@@ -242,13 +230,13 @@
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="logo" href="#top" aria-label="星晖科创 首页"><img src="/assets/logo_plain.svg" alt="星晖科创"></a>
-      <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#beliefs">关于</a><a href="#faq">常见问题</a></nav>
+      <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#beliefs">关于</a></nav>
       <div class="nav-cta"><a class="btn line" href="#contact">联系我们</a><a class="btn dark" href="https://xenon.xhti.com.cn">登录 Xenon</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
-    <a href="#products">产品</a><a href="#beliefs">关于</a><a href="#faq">常见问题</a><a href="#contact">联系我们</a>
+    <a href="#products">产品</a><a href="#beliefs">关于</a><a href="#contact">联系我们</a>
     <a class="btn dark big" href="https://xenon.xhti.com.cn">登录 Xenon</a>
   </div>
 
@@ -257,12 +245,12 @@
       <div>
         <span class="since enter" style="--i:0"><b>Since 2024</b>星晖科创 XHTI</span>
         <h1 class="serif enter" style="--i:1">以星为引，<br>做长久的事。</h1>
-        <p class="lead enter" style="--i:2">（示例文案）星晖科创做虚拟金融、实用工具和视频内容。每一件都安静、可靠、好用，替你把复杂留在后面。</p>
+        <p class="lead enter" style="--i:2">（示例文案）星晖科创是创立于 2024 年的工作室，专注科技与创新。我们做虚拟金融、实用工具和视频内容，每一件都认真打磨。</p>
         <div class="actions enter" style="--i:3">
           <a class="btn dark big" href="https://xenon.xhti.com.cn">打开 Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
           <a class="btn line big" href="#products">看看我们的产品</a>
         </div>
-        <p class="note enter" style="--i:4">Xenon 网页版：电脑、手机浏览器都能用。</p>
+        <p class="note enter" style="--i:4">Xenon 目前供星晖成员使用，账户由管理员开通。</p>
       </div>
 
       <figure class="app enter" style="--i:2" id="app" aria-label="Xenon 界面示意">
@@ -303,13 +291,13 @@
       <div class="wrap">
         <div class="head">
           <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M26 7 L46 42 H6 Z"/><path pathLength="1" d="M26 18 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/><line pathLength="1" x1="12" y1="47" x2="40" y2="47"/></svg>
-          <h2 class="serif reveal" style="--i:1">一个团队，三件事</h2>
+          <h2 class="serif reveal" style="--i:1">星晖在做的事</h2>
           <p class="reveal" style="--i:2">（示例文案）少而精。做一件，就把它做好。</p>
         </div>
         <div class="products">
           <a class="prod reveal" href="https://xenon.xhti.com.cn" style="--i:0">
             <div class="shot"><div class="mini-card" aria-hidden="true"><b>XENON</b><span>4325 •••• •••• ••••</span></div></div>
-            <div class="txt"><span class="tag live">已上线</span><h3>Xenon</h3><p>星晖旗下的虚拟金融机构。星元账户、虚拟卡、转账与限时兑换，都在一个地方。</p><span class="more">前往 Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+            <div class="txt"><span class="tag live">已上线 · 成员专用</span><h3>Xenon</h3><p>星晖旗下的虚拟金融机构。星元账户、虚拟卡、转账与限时兑换，都在一个地方。账户由管理员开通。</p><span class="more">前往 Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
           <div class="prod reveal" style="--i:1">
             <div class="shot"><div class="tools" id="tools" aria-hidden="true">
@@ -323,8 +311,8 @@
             <div class="txt"><span class="tag">筹备中</span><h3>XHTI Tool</h3><p>（示例文案）星晖的下一件作品，正在筹备中。</p><span class="more">敬请期待</span></div>
           </div>
           <div class="prod reveal" style="--i:2">
-            <div class="shot"><div class="video" aria-hidden="true"><em>COMING SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
-            <div class="txt"><span class="tag">即将推出</span><h3>星晖视频</h3><p>（示例文案）星晖的视频系列，记录我们在做的事，和背后的想法。</p><span class="more">敬请期待</span></div>
+            <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
+            <div class="txt"><span class="tag">即将推出</span><h3>星晖视频</h3><p>（示例文案）未来在 B 站更新：科普、MC，还有无缝剪辑。</p><span class="more">B 站见</span></div>
           </div>
         </div>
       </div>
@@ -335,27 +323,12 @@
         <div class="head">
           <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="17"/><path pathLength="1" d="M26 9 V4 M26 48 V43 M9 26 H4 M48 26 H43"/><path pathLength="1" d="M19 26.5 l5 5 9-10"/></svg>
           <h2 class="serif reveal" style="--i:1">我们在意的事</h2>
-          <p class="reveal" style="--i:2">（示例文案）2024 年起，我们一直按这三条做产品。</p>
+          <p class="reveal" style="--i:2">（示例文案）2024 年起，我们一直这样做事。</p>
         </div>
         <div class="beliefs">
-          <div class="belief reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 class="serif">安全第一</h3><p>（示例文案）交易密码、两步验证、每一笔都有记录。该你确认的事，一定先问你。</p></div>
-          <div class="belief reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/></svg><h3 class="serif">清清楚楚</h3><p>（示例文案）余额、流水、规则都摆在明面上，不藏小字。</p></div>
-          <div class="belief reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg><h3 class="serif">做长久的事</h3><p>（示例文案）不追热闹，慢慢打磨，让每一件都能一直用下去。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section tint" id="faq">
-      <div class="wrap">
-        <div class="head">
-          <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="7" y="10" width="38" height="26" rx="6"/><path pathLength="1" d="M17 36 l-4 8 10-8"/><path pathLength="1" d="M22 20.5 a4 4 0 1 1 5 3.9 c-1 .3-1 1-1 2"/><circle pathLength="1" cx="26" cy="30" r=".6"/></svg>
-          <h2 class="serif reveal" style="--i:1">常见问题</h2>
-        </div>
-        <div class="faq">
-          <div class="qa reveal"><button aria-expanded="false" aria-controls="a1" id="q1">星晖科创是做什么的？<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>（示例文案）星晖科创 XHTI 创立于 2024 年，目前已上线虚拟金融机构 Xenon，XHTI Tool 和星晖视频正在筹备中。</p></div></div></div>
-          <div class="qa reveal"><button aria-expanded="false" aria-controls="a2" id="q2">Xenon 是什么？怎么开通？<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Xenon 是星晖旗下的虚拟金融机构，可以查看星元余额和流水、转账、参加限时兑换。账户由管理员开通，开通后会收到邀请邮件，按邮件设置密码即可登录。</p></div></div></div>
-          <div class="qa reveal"><button aria-expanded="false" aria-controls="a3" id="q3">我的账户安全吗？<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>每次转账和兑换都要输入交易密码，错 5 次会锁定 15 分钟。还可以开启两步验证或通行密钥，并在设置里查看、退出其他登录设备。</p></div></div></div>
-          <div class="qa reveal"><button aria-expanded="false" aria-controls="a4" id="q4">怎么联系你们？<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>（待填）可以发邮件到（待填）@xhti.com.cn。</p></div></div></div>
+          <div class="belief reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><h3 class="serif">科技为本</h3><p>（示例文案）用扎实的技术解决真实的问题，不做花架子。</p></div>
+          <div class="belief reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><h3 class="serif">敢于创新</h3><p>（示例文案）从虚拟金融到视频剪辑，愿意尝试没人做过的方式。</p></div>
+          <div class="belief reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg><h3 class="serif">用心打磨</h3><p>（示例文案）不追热闹，慢慢打磨，让每一件都能一直用下去。</p></div>
         </div>
       </div>
     </section>
@@ -364,8 +337,8 @@
       <div class="closing reveal">
         <div>
           <h2 class="serif">星光不问赶路人。</h2>
-          <p>（示例文案）想一起做点长久的事？我们很乐意聊聊。</p>
-          <a class="btn gold big" href="#contact">联系我们</a>
+          <p>（示例文案）有问题、有想法，都欢迎写信给我们。</p>
+          <a class="btn gold big" href="mailto:support@xhti.com.cn">写信给我们</a>
         </div>
         <img src="/assets/logo_gold.svg" alt="星晖科创 Xinghui Technology Innovation">
       </div>
@@ -377,8 +350,8 @@
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="星晖科创"><p>以星为引，做长久的事。</p></div>
         <div><h4>产品</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="#products">XHTI Tool</a><a href="#products">星晖视频</a></div>
-        <div><h4>了解</h4><a href="#beliefs">关于星晖</a><a href="#faq">常见问题</a></div>
-        <div><h4>联系</h4><p>（待填）@xhti.com.cn</p></div>
+        <div><h4>了解</h4><a href="#beliefs">关于星晖</a><p>B 站（即将开通）</p></div>
+        <div><h4>联系</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
       <div class="legal"><span>© 2024–2026 星晖科创 XHTI</span><span>xhti.com.cn</span></div>
     </div>
@@ -412,11 +385,6 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  // FAQ 展开收起喵～
-  document.querySelectorAll('.qa button').forEach((b) => b.addEventListener('click', () => {
-    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
-  }));
 
   // Xenon 界面示意：流水依次出现 → 余额从 11,860 滚到 12,860 → 到账通知弹出，几秒后收起喵～
   const app = document.getElementById('app');
