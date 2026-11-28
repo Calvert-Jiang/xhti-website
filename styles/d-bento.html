@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样稿 D · 科技便当 — 星晖科创 XHTI</title>
+<link rel="stylesheet" href="assets/motion.css">
+<style>
+  /* 样稿 D：极光渐变 + 便当盒网格 + 等宽小字，年轻、有科技感喵～ */
+  :root {
+    --bg: #07090F; --box: #10141F; --line: #1F2533; --ink: #F1F3F8; --mute: #8790A6;
+    --gold: #F2C27A; --blue: #2F5FD0; --sky: #9DB8F2;   /* 紫色换成品牌蓝：深宝石蓝 + 浅天蓝喵～ */
+    --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; animation: in 1s var(--ease) both; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .brand img { width: 32px; border-radius: 8px; }
+  .brand small { font-family: var(--mono); color: var(--mute); font-weight: 400; font-size: 12px; }
+  .navr { display: flex; gap: 8px; font-size: 14px; }
+  .navr a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); transition: color .2s, border-color .2s, transform .2s var(--ease); }
+  .navr a:hover { color: var(--ink); border-color: #39415a; }
+  .navr a:active { transform: scale(.96); }
+  .navr a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  @keyframes in { from { opacity: 0; transform: translateY(20px); } }
+
+  /* 首屏：两团极光慢慢游动，网格缓缓平移喵～ */
+  .hero { position: relative; isolation: isolate; margin-top: 18px; border-radius: 32px; overflow: hidden; padding: 110px 56px 90px; border: 1px solid var(--line); background: var(--box); animation: in 1.2s var(--ease) .1s both; }
+  .blob { position: absolute; z-index: -2; border-radius: 50%; filter: blur(70px); opacity: .55; }
+  .blob.g { width: 520px; height: 380px; background: var(--gold); top: -160px; right: -80px; animation: wander1 14s ease-in-out infinite alternate; }
+  .blob.v { width: 620px; height: 420px; background: var(--blue); bottom: -240px; left: -160px; opacity: .5; animation: wander2 18s ease-in-out infinite alternate; }
+  @keyframes wander1 { to { transform: translate(-260px, 120px) scale(1.2); } }
+  @keyframes wander2 { to { transform: translate(300px, -80px) scale(.9); } }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; opacity: .4; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); animation: pan 8s linear infinite; }
+  @keyframes pan { to { background-position: 48px 48px; } }
+  .chip { font-family: var(--mono); font-size: 12px; color: var(--gold); border: 1px solid rgba(242,194,122,.4); padding: 4px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(242,194,122,.7); } 100% { box-shadow: 0 0 0 10px rgba(242,194,122,0); } }
+  .hero h1 { font-size: clamp(46px, 7.5vw, 104px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 22px; }
+  .hero h1 > span { display: block; animation: in 1.2s var(--ease) .3s both; }
+  .hero h1 .grad { background: linear-gradient(90deg, var(--gold), #FFF6E6, var(--sky), var(--gold)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: in 1.2s var(--ease) .45s both, flow 8s linear infinite; }
+  @keyframes flow { to { background-position: 300% 0; } }
+  .hero p { color: var(--mute); font-size: 19px; max-width: 560px; animation: in 1.2s var(--ease) .6s both; }
+
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 16px; margin: 16px 0 80px; }
+  .b { position: relative; overflow: hidden; background: var(--box); border: 1px solid var(--line); border-radius: 26px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .3s, opacity .9s var(--ease), transform .9s var(--ease); }
+  /* 跟着鼠标走的光斑，位置由脚本写进 --mx / --my 喵～ */
+  .b::before { content: ""; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), rgba(242,194,122,.12), transparent 60%); pointer-events: none; }
+  .b:hover { border-color: #3a4257; }
+  .b.in.tilt { transition: border-color .3s, transform .25s ease-out; }
+  .b .k { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .b h3 { font-size: 26px; }
+  .b p { color: var(--mute); font-size: 14px; }
+  .big { grid-column: span 2; grid-row: span 2; background: linear-gradient(160deg, #1D2A4A, #0B1020 70%); }
+  .big h3 { font-size: 44px; }
+  .big .card { align-self: flex-end; width: 260px; aspect-ratio: 1.586; border-radius: 16px; background: linear-gradient(135deg, #E4C28E, #CE8E34); color: #2A1C06; padding: 18px; font-family: var(--mono); font-size: 13px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,.45); animation: hover 6s ease-in-out infinite; position: relative; overflow: hidden; }
+  .big .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); animation: glint 5s ease-in-out infinite 1.5s; }
+  @keyframes hover { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-12px); } }
+  @keyframes glint { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  .wide { grid-column: span 2; }
+  .full { grid-column: span 4; flex-direction: row; align-items: center; }
+  .full h3 { transition: letter-spacing .5s var(--ease); }
+  .full:hover h3 { letter-spacing: .04em; }
+  .num { font-size: 56px; font-weight: 800; color: var(--gold); font-family: var(--mono); letter-spacing: -.04em; }
+  .logo { display: grid; place-items: center; } .logo img { width: 120px; border-radius: 28px; animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(3deg); } }
+  .play { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(242,194,122,.5); display: grid; place-items: center; color: var(--gold); position: relative; }
+  .play::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold); animation: ring 2.4s ease-out infinite; }
+  @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  @media (max-width: 860px) { .bento { grid-template-columns: 1fr 1fr; } .big, .full { grid-column: span 2; } .hero { padding: 70px 28px; } .navr a:not(.on) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="assets/icon_gold.svg" alt="">星晖科创 <small>/ XHTI</small></a>
+    <div class="navr"><a href="#biz">业务</a><a href="#about">关于</a><a href="#join">加入</a><a class="on" href="https://xenon.xhti.com.cn">Xenon ↗</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="blob g"></div><div class="blob v"></div>
+    <span class="chip"><i></i>Since 2024 · Xenon 已上线</span>
+    <h1><span>星晖科创</span><span class="grad">Build the light.</span></h1>
+    <p>（示例文案）从虚拟金融到实用工具，再到视频内容，XHTI 用工程化的方式打造安全、好用的数字作品。</p>
+  </header>
+
+  <section class="bento" id="biz">
+    <a class="b big tiltable" href="https://xenon.xhti.com.cn" data-reveal>
+      <div><div class="k">PRODUCT / 01</div><h3>Xenon</h3><p>虚拟金融机构 · 星元账户 · 虚拟卡 · 转账兑换</p></div>
+      <div class="card"><span>XENON</span><span>4325 •••• •••• ••••</span></div>
+    </a>
+    <div class="b tiltable" data-reveal style="--d:1"><div class="k">PRODUCT / 02</div><div><h3>XHTI Tool</h3><p>（示例文案）实用工具集</p></div></div>
+    <div class="b logo" data-reveal style="--d:2"><img src="assets/icon_gold.svg" alt="星晖科创标志"></div>
+    <div class="b wide tiltable" data-reveal style="--d:3"><div class="k">SERIES / 03 · COMING SOON</div><div class="row"><div><h3>星晖视频</h3><p>（示例文案）视频系列，即将开播</p></div><div class="play">▶</div></div></div>
+    <div class="b wide" id="about" data-reveal><div class="k">ABOUT</div><p style="font-size:17px;color:var(--ink)">（示例文案）一个小团队，几件认真做的事：安全第一，体验第二，速度第三。</p></div>
+    <div class="b" data-reveal style="--d:1"><div class="k">SINCE</div><div class="num" data-count="2024" data-from="2000">2024</div></div>
+    <div class="b" data-reveal style="--d:2"><div class="k">UPTIME</div><div class="num">24/7</div></div>
+    <div class="b full tiltable" id="join" data-reveal><div><div class="k">JOIN US</div><h3>一起来造点什么 →</h3></div><p>联系方式（待填）</p></div>
+  </section>
+
+  <footer><span>© 2024–2026 XHTI</span><span>xhti.com.cn</span></footer>
+</div>
+<script src="assets/motion.js"></script>
+<script>
+  // 便当格：光斑跟着鼠标，带 tiltable 的格子轻轻倾斜喵～
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+    document.querySelectorAll('.b').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--mx', x + 'px');
+        el.style.setProperty('--my', y + 'px');
+        if (!el.classList.contains('tiltable') || !el.classList.contains('in')) return;
+        el.classList.add('tilt');
+        const rx = (0.5 - y / r.height) * 6, ry = (x / r.width - 0.5) * 6;
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.removeProperty('--mx');
+        el.style.removeProperty('--my');
+        el.style.transform = '';
+      });
+    });
+  })();
+</script>
+</body>
+</html>

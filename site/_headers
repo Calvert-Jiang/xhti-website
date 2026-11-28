@@ -1,0 +1,21 @@
+# Cloudflare Pages 响应头喵～
+# 网页本身 no-cache（EdgeOne 不认 max-age=0，会把旧页面缓存住，Xenon 踩过这个坑）喵～
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 标志和图片：文件名不带哈希，缓存一天，改图后最多一天生效喵～
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400

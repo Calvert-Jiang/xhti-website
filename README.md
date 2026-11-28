@@ -1,0 +1,35 @@
+# 星晖科创 XHTI 官网
+
+`https://xhti.com.cn` 的源码，纯静态网页，不需要构建喵～
+
+## 目录
+
+```text
+site/            要发布的网站（部署时只传这个文件夹）
+  index.html     首页
+  404.html       找不到页面时显示
+  assets/        官方标志：logo_plain.svg（浅底）、logo_gold.svg（深底）、icon_gold.svg（App 图标）
+  og.png         分享预览图 1200×630（由 tools/make_og.sh 生成）
+  apple-touch-icon.png
+  robots.txt / sitemap.xml
+  _headers       Cloudflare Pages 响应头（网页 no-cache，图片缓存一天）
+tools/
+  og.html        分享预览图模板
+  make_og.sh     用本机 Chrome 截图生成 site/og.png
+styles/          早期风格样稿 A～E，只做参考，不发布
+index.html       样稿入口页
+```
+
+## 本地预览
+
+```bash
+python3 -m http.server 8791 --directory site
+```
+
+然后打开 `http://localhost:8791` 喵～
+
+## 注意
+
+- 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
+- 网页里的资源都用根路径（`/assets/...`），这样 404 页在任何路径下都能找到图片喵～
+- 文字里带「（示例文案）」「（待填）」的地方还没定稿喵～
