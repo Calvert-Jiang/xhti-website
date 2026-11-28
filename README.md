@@ -1,6 +1,6 @@
 # 星晖科创 XHTI 官网
 
-`https://xhti.com.cn` 的源码，纯静态网页，不需要构建喵～
+`https://www.xhti.com.cn` 的源码，纯静态网页，不需要构建喵～根域名 `xhti.com.cn` 暂时没有解析（DNSPod 的 CNAME 展平要付费套餐，根域名上还有企业邮的 MX / SPF），所以正式网址、分享图、sitemap 都用 www 喵～
 
 ## 目录
 
