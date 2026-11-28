@@ -32,4 +32,4 @@ python3 -m http.server 8791 --directory site
 
 - 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
 - 网页里的资源都用根路径（`/assets/...`），这样 404 页在任何路径下都能找到图片喵～
-- 文字里带「（示例文案）」「（待填）」的地方还没定稿喵～
+- 文案定稿于 2026-11-28（由 Gemini 按 `copy/给Gemini的文案需求.md` 撰写），改文案时同步改 `tools/og.html` 并重新生成 `og.png` 喵～
