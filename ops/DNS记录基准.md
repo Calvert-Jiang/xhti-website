@@ -1,4 +1,6 @@
-# xhti.com.cn DNS 记录基准（2026-11-29，切换 EdgeOne NS 接入前，DNSPod 共 10 条）
+# xhti.com.cn DNS 记录基准（2026-11-29，DNSPod 共 10 条）
+
+> 2026-11-29 试过切 EdgeOne NS 接入，因根域名加速会影响邮箱，已放弃并切回 DNSPod 托管接入；DNS 仍以 DNSPod 为准喵～
 
 切换 NS 前，EdgeOne 里必须有和下面一模一样的记录喵～
 

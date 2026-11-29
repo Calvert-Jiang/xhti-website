@@ -1,6 +1,11 @@
 # 星晖科创 XHTI 官网
 
-`https://www.xhti.com.cn` 的源码，纯静态网页，不需要构建喵～根域名 `xhti.com.cn` 暂时没有解析（DNSPod 的 CNAME 展平要付费套餐，根域名上还有企业邮的 MX / SPF），所以正式网址、分享图、sitemap 都用 www 喵～
+`https://www.xhti.com.cn` 的源码，纯静态网页，不需要构建喵～根域名 `xhti.com.cn` **不解析网页**（2026-11-29 决定），正式网址、分享图、sitemap 都用 www 喵～
+
+原因：根域名上有企业邮的 MX / SPF喵～
+- DNSPod 的 CNAME 展平要付费套餐喵～
+- EdgeOne NS 接入试过：开根域名加速会暂停 MX / SPF；官方文档也说根域名 CNAME 与 MX 并存会让邮箱「收信时好时坏」喵～所以已切回 DNSPod 托管接入喵～
+- 以后真要根域名，只考虑付费的 DNSPod CNAME 展平，不要在根域名直接加 CNAME喵～
 
 ## 目录
 
