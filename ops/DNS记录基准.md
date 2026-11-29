@@ -1,0 +1,19 @@
+# xhti.com.cn DNS 记录基准（2026-11-29，切换 EdgeOne NS 接入前，DNSPod 共 10 条）
+
+切换 NS 前，EdgeOne 里必须有和下面一模一样的记录喵～
+
+| 主机记录 | 类型 | 记录值 | MX 优先级 | 用途 |
+| --- | --- | --- | --- | --- |
+| xenon | CNAME | xenon.xhti.com.cn.eo.dnse0.com. | | Xenon 客户网页（EdgeOne 加速） |
+| _dnsauth.xenon | TXT | 202611231145490z6iw0tsflkjt0zahz20wky1lqbs5xs6s56648gmliifo7pl9h | | EdgeOne 证书验证 |
+| api | CNAME | api.xhti.com.cn.eo.dnse0.com. | | Supabase 代理（不缓存） |
+| _dnsauth.api | TXT | 202611231341041v65y1rny3t667w8606ah2lslda7g6mv1m4vsm8cjpkvvxg1yz | | EdgeOne 证书验证 |
+| @ | MX | mxbiz1.qq.com. | 5 | 腾讯企业邮收信 |
+| @ | MX | mxbiz2.qq.com. | 10 | 腾讯企业邮收信 |
+| @ | TXT | v=spf1 include:spf.mail.qq.com ~all | | 发信 SPF |
+| qqmail1a087078 | CNAME | mail.qq.com. | | 企业邮域名验证（不要加速） |
+| www | CNAME | www.xhti.com.cn.eo.dnse0.com. | | 官网（EdgeOne 加速） |
+| _dnsauth.www | TXT | 202611271325163h6ue4seeplelus1jn7m6jq03qtwnyuvbua99do6sho0vtc9x2 | | EdgeOne 证书验证 |
+
+TXT 记录值是从截图抄的，对照时以 DNSPod 控制台为准喵～
+NS 接入后 xenon / api / www 会变成 EdgeOne 自己的加速记录（不再是指向 eo.dnse0.com 的 CNAME），另外新增根域名 @ 加速，源站 xhti-website.pages.dev，回源 Host 同源站喵～
