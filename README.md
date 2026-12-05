@@ -19,8 +19,7 @@ site/            要发布的网站（部署时只传这个文件夹）
   apple-touch-icon.png
   robots.txt / sitemap.xml
   _headers       Cloudflare Pages 响应头（网页 no-cache，图片缓存一天）
-functions/
-  dl/fetch/      下载中转（Pages Functions）：从 GitHub 发布页取安装包，经 www 发给用户，国内更快
+dl/             下载服务 dl.xhti.com.cn（独立 Cloudflare Worker xhti-dl）：从 GitHub 发布页取安装包，经 EdgeOne 缓存发给用户，国内更快
 tools/
   og.html        分享预览图模板
   make_og.sh     用本机 Chrome 截图生成 site/og.png
@@ -36,7 +35,7 @@ python3 -m http.server 8791 --directory site
 
 然后打开 `http://localhost:8791` 喵～
 
-要连下载中转一起试，用 `npx wrangler pages dev site --port 8792`（会同时跑 `functions/`）喵～
+下载服务单独发布：`cd dl && npx wrangler deploy`；EdgeOne 里 `dl.xhti.com.cn` 回源到 `xhti-dl.qie99pkq.workers.dev`（回源 HOST 用源站域名，模版「大文件下载」）喵～
 
 ## 发布
 
@@ -50,7 +49,7 @@ tools/deploy.sh
 ## 注意
 
 - XHTI Fetch 发新版时网站不用改：下载中转会自动找 GitHub 上最新的 Release；但安装包文件名要保持 `XHTI-Fetch-<版本>-windows-x64-setup.exe` / `-portable.zip` 的格式喵～
-- 下载中转只转发 `Calvert-Jiang/xhti-fetch` 的发布文件，不是通用代理；GitHub 账号改名或仓库搬家时要改 `functions/dl/fetch/[[path]].js` 里的 `REPO` 喵～
+- 下载中转只转发 `Calvert-Jiang/xhti-fetch` 的发布文件，不是通用代理；GitHub 账号改名或仓库搬家时要改 `dl/worker.js` 里的 `REPO` 喵～
 
 - 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
 - 网页里的资源都用根路径（`/assets/...`），这样 404 页在任何路径下都能找到图片喵～
