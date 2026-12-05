@@ -1,0 +1,87 @@
+// XHTI Fetch 下载中转：国内直连 GitHub 很慢，这里由 Cloudflare 去 GitHub 取文件，
+// 再经 www.xhti.com.cn（EdgeOne）发给用户喵～
+// 只转发 Calvert-Jiang/xhti-fetch 的发布文件，不是通用代理喵～
+//
+//   /dl/fetch/latest.json                    最新版本号和文件列表
+//   /dl/fetch/latest/<kind>                  跳到最新版的某个文件（kind 见 KINDS）
+//   /dl/fetch/<tag>/<文件名>                 真正的下载（支持断点续传）
+
+const REPO = 'Calvert-Jiang/xhti-fetch';
+const GH = `https://github.com/${REPO}`;
+const UA = { 'user-agent': 'xhti-website-download' };
+
+// 文件名规则和发布流水线一致：XHTI-Fetch-<版本>-<平台>.<后缀>喵～
+const KINDS = {
+  'windows-setup': (v) => `XHTI-Fetch-${v}-windows-x64-setup.exe`,
+  'windows-portable': (v) => `XHTI-Fetch-${v}-windows-x64-portable.zip`,
+};
+const TAG_RE = /^v\d+(\.\d+){1,3}$/;
+const NAME_RE = /^XHTI-Fetch-[0-9.]+-[a-z0-9-]+\.(exe|zip|dmg)$/;
+
+const json = (data, status = 200, cache = 'public, max-age=300') =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'access-control-allow-origin': '*' },
+  });
+
+// 不走 GitHub API（匿名每小时只有 60 次），看 releases/latest 跳到哪个标签就行喵～
+async function latestTag() {
+  const r = await fetch(`${GH}/releases/latest`, { redirect: 'manual', headers: UA, cf: { cacheTtl: 300, cacheEverything: true } });
+  const m = (r.headers.get('location') || '').match(/\/releases\/tag\/([^/?#]+)$/);
+  if (!m || !TAG_RE.test(m[1])) throw new Error('找不到最新版本');
+  return m[1];
+}
+
+async function fileSize(tag, name) {
+  const r = await fetch(`${GH}/releases/download/${tag}/${name}`, { method: 'HEAD', headers: UA, cf: { cacheTtl: 3600, cacheEverything: true } });
+  return r.ok ? Number(r.headers.get('content-length')) || null : null;
+}
+
+export async function onRequest({ request, params }) {
+  if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method Not Allowed', { status: 405 });
+  const parts = params.path || [];
+
+  try {
+    if (parts.length === 1 && parts[0] === 'latest.json') {
+      const tag = await latestTag();
+      const version = tag.slice(1);
+      const files = await Promise.all(Object.entries(KINDS).map(async ([kind, make]) => {
+        const name = make(version);
+        return { kind, name, size: await fileSize(tag, name), url: `/dl/fetch/${tag}/${name}` };
+      }));
+      return json({ version, tag, page: `${GH}/releases/tag/${tag}`, files: files.filter((f) => f.size) });
+    }
+
+    if (parts.length === 2 && parts[0] === 'latest') {
+      const make = KINDS[parts[1]];
+      if (!make) return new Response('Not Found', { status: 404 });
+      const tag = await latestTag();
+      return new Response(null, { status: 302, headers: { location: `/dl/fetch/${tag}/${make(tag.slice(1))}`, 'cache-control': 'public, max-age=300' } });
+    }
+
+    if (parts.length === 2 && TAG_RE.test(parts[0]) && NAME_RE.test(parts[1])) {
+      const [tag, name] = parts;
+      const headers = { ...UA };
+      const range = request.headers.get('range');
+      if (range) headers.range = range;  // 断点续传喵～
+      const r = await fetch(`${GH}/releases/download/${tag}/${name}`, {
+        method: request.method, headers, cf: { cacheTtl: 86400 * 30, cacheEverything: true },
+      });
+      if (r.status === 404) return new Response('Not Found', { status: 404 });
+      if (!r.ok && r.status !== 206) return new Response('Bad Gateway', { status: 502 });
+      const out = new Headers();
+      for (const h of ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified']) {
+        const v = r.headers.get(h); if (v) out.set(h, v);
+      }
+      out.set('content-type', 'application/octet-stream');
+      out.set('content-disposition', `attachment; filename="${name}"`);
+      out.set('cache-control', 'public, max-age=31536000, immutable');  // 带版本号的文件不会变喵～
+      out.set('x-content-type-options', 'nosniff');
+      return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, headers: out });
+    }
+
+    return new Response('Not Found', { status: 404 });
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502, 'no-store');
+  }
+}
