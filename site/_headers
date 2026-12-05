@@ -6,6 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
 
 # 标志和图片：文件名不带哈希，缓存一天，改图后最多一天生效喵～
 /assets/*
