@@ -1,0 +1,5 @@
+# dl.xhti.com.cn 背后的下载服务；EdgeOne 回源到 xhti-dl.<账户子域>.workers.dev 喵～
+name = "xhti-dl"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

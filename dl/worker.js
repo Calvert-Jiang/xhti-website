@@ -1,10 +1,11 @@
-// XHTI Fetch 下载中转：国内直连 GitHub 很慢，这里由 Cloudflare 去 GitHub 取文件，
-// 再经 www.xhti.com.cn（EdgeOne）发给用户喵～
+// dl.xhti.com.cn 下载服务（Cloudflare Worker：xhti-dl）喵～
+// 国内直连 GitHub 很慢：这里由 Cloudflare 去 GitHub 发布页取文件，再经 EdgeOne（dl.xhti.com.cn）缓存后发给用户喵～
 // 只转发 Calvert-Jiang/xhti-fetch 的发布文件，不是通用代理喵～
 //
-//   /dl/fetch/latest.json                    最新版本号和文件列表
-//   /dl/fetch/latest/<kind>                  跳到最新版的某个文件（kind 见 KINDS）
-//   /dl/fetch/<tag>/<文件名>                 真正的下载（支持断点续传）
+//   /fetch/latest.json                    最新版本号和文件列表（跟着 GitHub 最新 Release 走）
+//   /fetch/latest/<kind>                  跳到最新版的某个文件（kind 见 KINDS）
+//   /fetch/<tag>/<文件名>                 真正的下载（支持断点续传，内容不变所以可以长期缓存）
+//   其他路径                              跳回官网的 XHTI Fetch 页面
 
 const REPO = 'Calvert-Jiang/xhti-fetch';
 const GH = `https://github.com/${REPO}`;
@@ -37,9 +38,13 @@ async function fileSize(tag, name) {
   return r.ok ? Number(r.headers.get('content-length')) || null : null;
 }
 
-export async function onRequest({ request, params }) {
+export default { fetch: handle };
+
+async function handle(request) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method Not Allowed', { status: 405 });
-  const parts = params.path || [];
+  const segs = new URL(request.url).pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if (segs[0] !== 'fetch') return Response.redirect('https://www.xhti.com.cn/fetch/', 302);
+  const parts = segs.slice(1);
 
   try {
     if (parts.length === 1 && parts[0] === 'latest.json') {
@@ -47,7 +52,7 @@ export async function onRequest({ request, params }) {
       const version = tag.slice(1);
       const files = await Promise.all(Object.entries(KINDS).map(async ([kind, make]) => {
         const name = make(version);
-        return { kind, name, size: await fileSize(tag, name), url: `/dl/fetch/${tag}/${name}` };
+        return { kind, name, size: await fileSize(tag, name), url: `https://dl.xhti.com.cn/fetch/${tag}/${name}` };
       }));
       return json({ version, tag, page: `${GH}/releases/tag/${tag}`, files: files.filter((f) => f.size) });
     }
@@ -56,7 +61,7 @@ export async function onRequest({ request, params }) {
       const make = KINDS[parts[1]];
       if (!make) return new Response('Not Found', { status: 404 });
       const tag = await latestTag();
-      return new Response(null, { status: 302, headers: { location: `/dl/fetch/${tag}/${make(tag.slice(1))}`, 'cache-control': 'public, max-age=300' } });
+      return new Response(null, { status: 302, headers: { location: `/fetch/${tag}/${make(tag.slice(1))}`, 'cache-control': 'public, max-age=300' } });
     }
 
     if (parts.length === 2 && TAG_RE.test(parts[0]) && NAME_RE.test(parts[1])) {
@@ -80,7 +85,7 @@ export async function onRequest({ request, params }) {
       return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, headers: out });
     }
 
-    return new Response('Not Found', { status: 404 });
+    return Response.redirect('https://www.xhti.com.cn/fetch/', 302);
   } catch (e) {
     return json({ error: String(e.message || e) }, 502, 'no-store');
   }
