@@ -54,3 +54,9 @@ tools/deploy.sh
 - 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
 - 网页里的资源都用根路径（`/assets/...`），这样 404 页在任何路径下都能找到图片喵～
 - 文案定稿于 2026-11-28（由 Gemini 按 `copy/给Gemini的文案需求.md` 撰写），改文案时同步改 `tools/og.html` 并重新生成 `og.png` 喵～
+
+## 许可
+
+见 [LICENSE](LICENSE)喵～
+- 代码（HTML / CSS / JS / 脚本）用 MIT 协议喵～
+- 星晖科创 / XHTI / Xenon 的名字、标志、图标，以及网站上的文字和图片，保留所有权利，不能拿去直接用喵～
