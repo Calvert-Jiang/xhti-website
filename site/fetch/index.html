@@ -360,7 +360,7 @@
   $(`#p-${os}`).classList.add('here');
 
   // 版本号和文件大小从中转接口取，取不到就保持“免费”和直链喵～
-  const mb = (n) => `${Math.round(n / 1048576)} MB`;
+  const mb = (n) => n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${Math.round(n / 1048576)} MB`;
   fetch(`https://dl.xhti.com.cn/fetch/latest-${Math.floor(Date.now() / 300000)}.json`).then((r) => r.ok ? r.json() : null).then((d) => {
     if (!d || !d.version) return;
     document.querySelectorAll('.js-ver').forEach((el) => el.textContent = `v${d.version} · 免费`);
