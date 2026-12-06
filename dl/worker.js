@@ -15,9 +15,12 @@ const UA = { 'user-agent': 'xhti-website-download' };
 const KINDS = {
   'windows-setup': (v) => `XHTI-Fetch-${v}-windows-x64-setup.exe`,
   'windows-portable': (v) => `XHTI-Fetch-${v}-windows-x64-portable.zip`,
+  'macos': (v) => `XHTI-Fetch-${v}-macos-universal.dmg`,
+  'linux': (v) => `XHTI-Fetch-${v}-linux-x64.tar.gz`,
+  'extension': (v) => `XHTI-Fetch-${v}-browser-extension.zip`,
 };
 const TAG_RE = /^v\d+(\.\d+){1,3}$/;
-const NAME_RE = /^XHTI-Fetch-[0-9.]+-[a-z0-9-]+\.(exe|zip|dmg)$/;
+const NAME_RE = /^XHTI-Fetch-[0-9.]+-[a-z0-9-]+\.(exe|zip|dmg|tar\.gz)$/;
 
 const json = (data, status = 200, cache = 'public, max-age=300') =>
   new Response(JSON.stringify(data), {

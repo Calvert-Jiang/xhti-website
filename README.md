@@ -48,7 +48,7 @@ tools/deploy.sh
 
 ## 注意
 
-- XHTI Fetch 发新版时网站不用改：下载中转会自动找 GitHub 上最新的 Release；但安装包文件名要保持 `XHTI-Fetch-<版本>-windows-x64-setup.exe` / `-portable.zip` 的格式喵～
+- XHTI Fetch 发新版时网站不用改：下载服务会自动找 GitHub 上最新的 Release；但文件名要保持 `XHTI-Fetch-<版本>-` 加 `windows-x64-setup.exe` / `windows-x64-portable.zip` / `macos-universal.dmg` / `linux-x64.tar.gz` / `browser-extension.zip` 的格式（见 `dl/worker.js` 的 KINDS）喵～
 - 下载中转只转发 `Calvert-Jiang/xhti-fetch` 的发布文件，不是通用代理；GitHub 账号改名或仓库搬家时要改 `dl/worker.js` 里的 `REPO` 喵～
 
 - 官方标志只用 `site/assets/` 里的文件，来自 Xenon 项目的 `assets/brand/`；不要自己画，也不要用 Xenon 的 `design_preview/`（那是旧草稿）喵～
