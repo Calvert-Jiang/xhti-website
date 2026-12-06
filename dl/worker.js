@@ -2,7 +2,7 @@
 // 国内直连 GitHub 很慢：这里由 Cloudflare 去 GitHub 发布页取文件，再经 EdgeOne（dl.xhti.com.cn）缓存后发给用户喵～
 // 只转发 Calvert-Jiang/xhti-fetch 的发布文件，不是通用代理喵～
 //
-//   /fetch/latest.json                    最新版本号和文件列表（跟着 GitHub 最新 Release 走）
+//   /fetch/latest.json、/fetch/latest-<n>.json  最新版本号和文件列表（跟着 GitHub 最新 Release 走）
 //   /fetch/latest/<kind>                  跳到最新版的某个文件（kind 见 KINDS）
 //   /fetch/<tag>/<文件名>                 真正的下载（支持断点续传，内容不变所以可以长期缓存）
 //   其他路径                              跳回官网的 XHTI Fetch 页面
@@ -50,7 +50,9 @@ async function handle(request) {
   const parts = segs.slice(1);
 
   try {
-    if (parts.length === 1 && parts[0] === 'latest.json') {
+    // EdgeOne 会把这个文件缓存很久（不看 max-age，也不看 ?参数），所以网页按 5 分钟换一个地址：
+    // /fetch/latest-<时间段>.json，每个时间段第一次请求都会回到这里重新查 GitHub 喵～
+    if (parts.length === 1 && /^latest(-\d{1,12})?\.json$/.test(parts[0])) {
       const tag = await latestTag();
       const version = tag.slice(1);
       const files = await Promise.all(Object.entries(KINDS).map(async ([kind, make]) => {
