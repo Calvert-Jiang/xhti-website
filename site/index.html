@@ -7,6 +7,9 @@
 <title>星晖科创 XHTI — 循星光而行，做长久的事</title>
 <meta name="description" content="星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）与星晖视频，以耐心打磨作品。">
 <link rel="canonical" href="https://www.xhti.com.cn/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/">
+<link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.xhti.com.cn/">
 <link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -59,7 +62,9 @@
   .nav .logo img { height: 52px; width: auto; }  /* 官方横版标志字在三角上，太小看不清，所以给到 52px 喵～ */
   .links { display: flex; gap: 26px; flex: 1; font-size: .9375rem; color: var(--mute); }
   .links a { padding: 6px 0; transition: color .2s; }
-  .nav-cta { display: flex; gap: 8px; }
+  .nav-cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .nav-cta .lang { font-size: .875rem; color: var(--mute); padding: 6px 10px; }
+  @media (hover: hover) { .nav-cta .lang:hover { color: var(--ink); } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: .9375rem; font-weight: 500; transition: transform .16s var(--ease-out), background .2s, box-shadow .2s; }
   .btn:active { transform: scale(.97); }
   .btn.dark { background: var(--navy); color: var(--white); }
@@ -231,12 +236,13 @@
     <div class="wrap">
       <a class="logo" href="#top" aria-label="星晖科创 首页"><img src="/assets/logo_plain.svg" alt="星晖科创"></a>
       <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#beliefs">关于</a></nav>
-      <div class="nav-cta"><a class="btn line" href="#contact">联系我们</a><a class="btn dark" href="https://xenon.xhti.com.cn">登录 Xenon</a></div>
+      <div class="nav-cta"><a class="lang" data-lang href="/en/" hreflang="en" lang="en">English</a><a class="btn line" href="#contact">联系我们</a><a class="btn dark" href="https://xenon.xhti.com.cn">登录 Xenon</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
     <a href="#products">产品</a><a href="#beliefs">关于</a><a href="#contact">联系我们</a>
+    <a data-lang href="/en/" hreflang="en" lang="en">English</a>
     <a class="btn dark big" href="https://xenon.xhti.com.cn">登录 Xenon</a>
   </div>
 

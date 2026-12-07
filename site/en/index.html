@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F3">
+<title>Xinghui XHTI — Follow the starlight, build what lasts</title>
+<meta name="description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch) and Xinghui Video.">
+<link rel="canonical" href="https://www.xhti.com.cn/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/">
+<link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.xhti.com.cn/">
+<link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xinghui XHTI">
+<meta property="og:title" content="Xinghui XHTI — Follow the starlight, build what lasts">
+<meta property="og:description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch) and Xinghui Video.">
+<meta property="og:url" content="https://www.xhti.com.cn/en/">
+<meta property="og:image" content="https://www.xhti.com.cn/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Xinghui XHTI","alternateName":"Xinghui Technology Innovation","url":"https://www.xhti.com.cn/","logo":"https://www.xhti.com.cn/apple-touch-icon.png","foundingDate":"2024","email":"support@xhti.com.cn"}
+</script>
+<style>
+  
+  :root {
+    --paper: #F7F6F3;
+    --paper-2: #EFEDE7;
+    --white: #FFFFFF;
+    --ink: #17181C;
+    --mute: #66655F;        
+    --line: #E3E0D8;
+    --navy: #16203A;
+    --navy-2: #22305A;
+    --gold: #D9B77E;
+    --gold-text: #8A5A12;   
+    --green: #2E7D57;
+    --ring: #2F6FEB;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "New York", ui-serif, Georgia, serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, svg { display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 10px; }
+  .serif { font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+
+  
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(247,246,243,.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 transparent; transition: box-shadow .3s; }
+  .nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 72px; gap: 28px; }
+  .nav .logo img { height: 52px; width: auto; }  
+  .links { display: flex; gap: 26px; flex: 1; font-size: .9375rem; color: var(--mute); }
+  .links a { padding: 6px 0; transition: color .2s; }
+  .nav-cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .nav-cta .lang { font-size: .875rem; color: var(--mute); padding: 6px 10px; }
+  @media (hover: hover) { .nav-cta .lang:hover { color: var(--ink); } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: .9375rem; font-weight: 500; transition: transform .16s var(--ease-out), background .2s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.dark { background: var(--navy); color: var(--white); }
+  .btn.line { box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  .btn.big { height: 48px; padding: 0 22px; font-size: 1rem; }
+  .btn svg { width: 16px; height: 16px; }
+  .menu-btn { display: none; width: 44px; height: 44px; margin-left: auto; margin-right: -10px; place-items: center; border-radius: 10px; }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease-out); }
+  .menu-btn span + span { margin-top: 5px; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .sheet { position: fixed; inset: 72px 0 auto 0; z-index: 19; background: rgba(247,246,243,.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 8px 24px 24px; box-shadow: 0 1px 0 var(--line), 0 20px 40px rgba(0,0,0,.06);
+    opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s; }
+  .sheet.open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s var(--ease-out), transform .3s var(--ease-out), visibility 0s; }
+  .sheet a:not(.btn) { display: flex; align-items: center; min-height: 52px; font-size: 1.125rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .sheet .btn { width: 100%; margin-top: 16px; }
+  @media (hover: hover) {
+    .links a:hover { color: var(--ink); }
+    .btn.dark:hover { background: var(--navy-2); }
+    .btn.line:hover { box-shadow: inset 0 0 0 1px #CDC9BF; }
+  }
+
+  
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px); }
+  .since { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--mute); padding: 4px 10px 4px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  .since b { font-weight: 600; font-size: .75rem; color: var(--gold-text); background: #F6EEDF; border-radius: 999px; padding: 2px 8px; }
+  .hero h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 1.12; margin: 22px 0 20px; }
+  .hero .lead { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--mute); max-width: 28em; text-wrap: pretty; }
+  .hero .actions { display: grid; gap: 10px; margin-top: 32px; max-width: 360px; }
+  .hero .note { font-size: .8125rem; color: var(--mute); margin-top: 12px; }
+
+  
+  .app { position: relative; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(22,32,58,.25); overflow: hidden; }
+  .app-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2DED5; }
+  .app-bar span { margin-left: 10px; font: 500 .75rem/1 var(--mono); color: var(--mute); }
+  .app-body { display: grid; grid-template-columns: 150px 1fr; min-height: 380px; }
+  .side { border-right: 1px solid var(--line); padding: 14px 10px; display: grid; align-content: start; gap: 2px; font-size: .8125rem; color: var(--mute); }
+  .side div { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; }
+  .side div svg { width: 15px; height: 15px; }
+  .side div.on { background: var(--paper); color: var(--ink); font-weight: 500; }
+  .main { padding: 22px 24px; }
+  .main .label { font-size: .8125rem; color: var(--mute); }
+  .balance { font: 700 2.25rem/1.2 var(--sans); letter-spacing: -.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .balance small { font-size: 1rem; font-weight: 500; color: var(--mute); margin-left: 6px; }
+  .quick { display: flex; gap: 8px; margin: 16px 0 20px; }
+  .quick span { padding: 6px 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500; background: var(--paper); }
+  .quick span:first-child { background: var(--navy); color: var(--white); }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+  .row .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; color: var(--mute); }
+  .row .ic svg { width: 15px; height: 15px; }
+  .row small { display: block; color: var(--mute); font-size: .75rem; }
+  .row .amt { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .row .amt.in { color: var(--green); }
+  .app.play .row { animation: row-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 120ms + 300ms); }
+  @keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
+  .toast { position: absolute; right: 16px; top: 54px; width: 250px; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 16px 32px -12px rgba(0,0,0,.18); font-size: .8125rem;
+    opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: top right; transition: opacity .3s var(--ease-out), transform .4s var(--ease-out); }
+  .toast.show { opacity: 1; transform: none; }
+  .toast img { width: 34px; height: 34px; border-radius: 9px; }
+  .toast b { display: block; font-weight: 600; }
+  .toast span { color: var(--mute); }
+
+  
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: clamp(56px, 8vw, 96px); }
+  .chips .cap { width: 100%; text-align: center; font-size: .875rem; color: var(--mute); margin-bottom: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); font-size: .875rem; font-weight: 500; }
+  .chip svg { width: 16px; height: 16px; color: var(--gold-text); }
+  .chip small { color: var(--mute); font-weight: 400; }
+
+  
+  .section { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .section.tint { background: var(--paper-2); border-top: 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto; }
+  .glyph { width: 52px; height: 52px; margin: 0 auto 18px; color: var(--ink); }
+  .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-out) .1s; }
+  .glyph.in path, .glyph.in rect, .glyph.in circle, .glyph.in line, .glyph.in polyline { stroke-dashoffset: 0; }
+  .head h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; }
+  .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
+
+  
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .prod { display: flex; flex-direction: column; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease-out); }
+  .prod .shot { height: 200px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .prod .txt { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .prod .tag { align-self: flex-start; font-size: .75rem; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--paper); color: var(--mute); }
+  .prod .tag.live { background: #E6F2EB; color: var(--green); }
+  .prod h3 { font-size: 1.375rem; margin: 12px 0 6px; font-weight: 700; letter-spacing: -.01em; }
+  .prod p { color: var(--mute); font-size: .9375rem; flex: 1; }
+  .prod .more { margin-top: 16px; font-weight: 500; font-size: .9375rem; display: inline-flex; align-items: center; gap: 4px; }
+  .prod .more svg { width: 14px; height: 14px; transition: transform .25s var(--ease-out); }
+  @media (hover: hover) {
+    a.prod:hover { box-shadow: inset 0 0 0 1px #CDC9BF, 0 20px 40px -24px rgba(0,0,0,.18); transform: translateY(-2px); }
+    a.prod:hover .more svg { transform: translateX(3px); }
+  }
+  
+  .mini-card { width: 230px; height: auto; aspect-ratio: 1134 / 715; border-radius: 12px; transform: rotate(-5deg); box-shadow: 0 22px 34px -14px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.04); transition: transform .5s var(--ease-out); }
+  @media (hover: hover) { a.prod:hover .mini-card { transform: rotate(-1deg) translateY(-4px); } }
+  .tools { display: grid; grid-template-columns: repeat(3, 46px); gap: 8px; }
+  .tools span { width: 46px; height: 46px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; color: var(--mute); transition: background .4s, color .4s; }
+  .tools span svg { width: 20px; height: 20px; }
+  .tools span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
+  .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
+  .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
+  .video i svg { width: 14px; height: 14px; margin-left: 2px; }
+  .video em { position: absolute; left: 10px; top: 8px; font: 500 .625rem/1 var(--mono); font-style: normal; color: var(--gold); letter-spacing: .06em; }
+
+  
+  .beliefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 56px; }
+  .belief svg { width: 28px; height: 28px; color: var(--gold-text); }
+  .belief h3 { font-size: 1.25rem; margin: 14px 0 6px; }
+  .belief p { color: var(--mute); }
+
+  
+  .closing { background: var(--navy); color: var(--white); border-radius: 28px; padding: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-bottom: clamp(56px, 8vw, 96px); }
+  .closing h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.25; }
+  .closing p { color: #A9B1C6; margin: 10px 0 24px; }
+  .closing .btn.gold { background: var(--gold); color: #2A1C06; }
+  .closing img { width: clamp(140px, 18vw, 220px); }
+  @media (hover: hover) { .closing .btn.gold:hover { background: #E4C28E; } }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: .875rem; color: var(--mute); }
+  .fcols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+  .fcols img { height: 52px; width: auto; margin-bottom: 10px; }
+  .fcols h4 { color: var(--ink); font-size: .875rem; font-weight: 600; margin-bottom: 10px; }
+  .fcols a, .fcols p { display: block; padding: 3px 0; }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 36px; font-size: .8125rem; }
+  @media (hover: hover) { .fcols a:hover { color: var(--ink); } }
+
+  
+  .enter { animation: enter .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  
+  @media (max-width: 900px) {
+    .links, .nav-cta { display: none; }
+    .menu-btn { display: grid; }
+    .hero { grid-template-columns: 1fr; }
+    .hero .actions { max-width: none; }
+    .products, .beliefs { grid-template-columns: 1fr; }
+    .closing { grid-template-columns: 1fr; }
+    .closing img { order: -1; }
+    .fcols { grid-template-columns: 1fr 1fr; }
+    .fcols > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .app-body { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .toast { right: 10px; left: 10px; width: auto; top: auto; bottom: 12px; transform-origin: bottom center; transform: translateY(8px) scale(.97); }  
+  }
+  @media (min-width: 901px) { .sheet { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .app.play .row { animation: fade .3s ease both; }
+    @keyframes fade { from { opacity: 0; } }
+    .reveal, .toast, .sheet { transform: none; }
+    .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dashoffset: 0; transition: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .nav, .sheet, .toast { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+  .hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }
+</style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="XHTI home"><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"></a>
+      <nav class="links" aria-label="Main"><a href="#products">Products</a><a href="#beliefs">About</a></nav>
+      <div class="nav-cta"><a class="lang" data-lang href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn line" href="#contact">Contact</a><a class="btn dark" href="https://xenon.xhti.com.cn">Sign in to Xenon</a></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <a href="#products">Products</a><a href="#beliefs">About</a><a href="#contact">Contact</a>
+    <a data-lang href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <a class="btn dark big" href="https://xenon.xhti.com.cn">Sign in to Xenon</a>
+  </div>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <span class="since enter" style="--i:0"><b>Since 2024</b>Xinghui XHTI</span>
+        <h1 class="serif enter" style="--i:1">Follow the starlight.<br>Build what lasts.</h1>
+        <p class="lead enter" style="--i:2">Founded in 2024, Xinghui is a studio for technology and innovation. We like a quiet pace, and take our time polishing the software and films we make.</p>
+        <div class="actions enter" style="--i:3">
+          <a class="btn dark big" href="https://xenon.xhti.com.cn">Open Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+          <a class="btn line big" href="#products">See our products</a>
+        </div>
+        <p class="note enter" style="--i:4">Xenon is for Xinghui members. Accounts are opened by an admin.</p>
+      </div>
+
+      <figure class="app enter" style="--i:2" id="app" aria-label="Xenon interface preview">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>xenon.xhti.com.cn</span></div>
+        <div class="app-body" aria-hidden="true">
+          <div class="side">
+            <div class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 7L8 2.5 13.5 7v6.5h-11z"/></svg>Home</div>
+            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Cards</div>
+            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Activity</div>
+            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h10l-3-3M13 10H3l3 3"/></svg>Transfer</div>
+            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M5.5 8h5"/></svg>Redeem</div>
+          </div>
+          <div class="main">
+            <div class="label">Star Coin balance</div>
+            <div class="balance"><span id="bal">12,860</span><small>coins</small></div>
+            <div class="label">Main card · 4325 •••• 0031</div>
+            <div class="quick"><span>Transfer</span><span>Redeem</span><span>Card details</span></div>
+            <div class="rows">
+              <div class="row" style="--i:0"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg></div><div>November salary<small>Today 09:30 · Payroll</small></div><div class="amt in">+1,000</div></div>
+              <div class="row" style="--i:1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h10l-3-3M13 10H3l3 3"/></svg></div>To Lin<div class="amt">−120</div></div>
+              <div class="row" style="--i:2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M5.5 8h5"/></svg></div><div>Limited offer<small>Yesterday · In review</small></div><div class="amt">−500</div></div>
+              <div class="row" style="--i:3"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></div><div>Event reward<small>Nov 26</small></div><div class="amt in">+200</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-hidden="true"><img src="/assets/icon_gold.svg" alt=""><div><b>Xenon</b><span>November salary: +1,000 Star Coins</span></div></div>
+      </figure>
+    </section>
+
+    <div class="wrap chips reveal">
+      <div class="cap">From Xinghui</div>
+      <a class="chip" href="https://xenon.xhti.com.cn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Xenon <small>Live</small></a>
+      <a class="chip" href="/en/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch is out</small></a>
+      <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>Xinghui Video <small>Coming soon</small></a>
+    </div>
+
+    <section class="section tint" id="products">
+      <div class="wrap">
+        <div class="head">
+          <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M26 7 L46 42 H6 Z"/><path pathLength="1" d="M26 18 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/><line pathLength="1" x1="12" y1="47" x2="40" y2="47"/></svg>
+          <h2 class="serif reveal" style="--i:1">Work and ideas</h2>
+          <p class="reveal" style="--i:2">Not many things. Each one made to hold up over time.</p>
+        </div>
+        <div class="products">
+          <a class="prod reveal" href="https://xenon.xhti.com.cn" style="--i:0">
+            <div class="shot"><img class="mini-card" src="/assets/card-infinite-teal.webp" alt="Xenon Infinite teal card" width="1134" height="715" loading="lazy" decoding="async"></div>
+            <div class="txt"><span class="tag live">Live · Members only</span><h3>Xenon</h3><p>Xinghui’s virtual bank: Star Coin accounts, virtual cards, transfers and limited offers in one place. Accounts are opened by an admin.</p><span class="more">Go to Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+          </a>
+          <a class="prod reveal" href="/en/fetch/" style="--i:1">
+            <div class="shot"><div class="tools" id="tools" aria-hidden="true">
+              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M20 19H3"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></span>
+            </div></div>
+            <div class="txt"><span class="tag live">First tool released</span><h3>XHTI Tools</h3><p>Our series of tools. First up is XHTI Fetch: paste a link and download, with the engine picked for you.</p><span class="more">Meet XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+          </a>
+          <div class="prod reveal" style="--i:2">
+            <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
+            <div class="txt"><span class="tag">Coming soon</span><h3>Xinghui Video</h3><p>Coming to Bilibili: science explainers, Minecraft and seamless edits, for the curious.</p><span class="more">See you on Bilibili</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beliefs">
+      <div class="wrap">
+        <div class="head">
+          <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="17"/><path pathLength="1" d="M26 9 V4 M26 48 V43 M9 26 H4 M48 26 H43"/><path pathLength="1" d="M19 26.5 l5 5 9-10"/></svg>
+          <h2 class="serif reveal" style="--i:1">How we work</h2>
+          <p class="reveal" style="--i:2">Three things we have kept in mind since 2024.</p>
+        </div>
+        <div class="beliefs">
+          <div class="belief reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><h3 class="serif">Made to be used</h3><p>Technology stays backstage. What you get is clear, reliable and easy in the hand.</p></div>
+          <div class="belief reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><h3 class="serif">Stay curious</h3><p>Neither stuck in habit nor chasing hype, we find new answers by trying and refining.</p></div>
+          <div class="belief reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg><h3 class="serif">Take the long view</h3><p>Good work takes time. We look after the details nobody sees, too.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top: clamp(56px, 8vw, 96px)">
+      <div class="closing reveal">
+        <div>
+          <h2 class="serif">A quiet light, a long road ahead.</h2>
+          <p>Questions, ideas or just a hello: write to us.</p>
+          <a class="btn gold big" href="mailto:support@xhti.com.cn">Email us</a>
+        </div>
+        <img src="/assets/logo_gold.svg" alt="Xinghui Technology Innovation">
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="fcols">
+        <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
+        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="#products">Xinghui Video</a></div>
+        <div><h4>More</h4><a href="#beliefs">About us</a><p>Bilibili (coming soon)</p></div>
+        <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
+      </div>
+      <div class="legal"><span>© 2024–2026 Xinghui XHTI</span><span>xhti.com.cn</span></div>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ 
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+ 
+  const btn = document.getElementById('menuBtn');
+  const sheet = document.getElementById('sheet');
+  const setMenu = (open) => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    sheet.classList.toggle('open', open);
+    sheet.setAttribute('aria-hidden', !open);
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+
+ 
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+ 
+  const app = document.getElementById('app');
+  const bal = document.getElementById('bal');
+  const toast = document.getElementById('toast');
+  const fmt = (n) => n.toLocaleString('en-US');
+  const countTo = (from, to, ms) => new Promise((done) => {
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - t0) / ms, 1);
+      bal.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      p < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  if (reduce) { app.classList.add('play'); }
+  else {
+    bal.textContent = fmt(11860);
+    app.classList.add('play');
+    (async () => {
+      await wait(1100);
+      toast.classList.add('show');
+      await countTo(11860, 12860, 900);
+      await wait(3200);
+      toast.classList.remove('show');
+    })();
+  }
+
+ 
+  const tools = [...document.querySelectorAll('#tools span')];
+  let ti = 0, tt = null;
+  if (!reduce) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !tt) tt = setInterval(() => { ti = (ti + 1) % tools.length; tools.forEach((s, k) => s.classList.toggle('on', k === ti)); }, 1100);
+    else if (!e.isIntersecting && tt) { clearInterval(tt); tt = null; }
+  }).observe(document.getElementById('tools'));
+})();
+</script>
+</body>
+</html>

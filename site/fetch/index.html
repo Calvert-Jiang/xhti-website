@@ -7,6 +7,9 @@
 <title>XHTI Fetch 星晖下载 — 把链接交给它</title>
 <meta name="description" content="XHTI Fetch（星晖下载）是星晖科创 XHTI Tools 系列的第一个工具：粘贴链接就能下载视频、图集和文件，多个下载内核自动挑选、失败自动换。免费，支持 Windows、macOS 和 Linux。">
 <link rel="canonical" href="https://www.xhti.com.cn/fetch/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/fetch/">
+<link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/fetch/">
+<link rel="alternate" hreflang="x-default" href="https://www.xhti.com.cn/fetch/">
 <link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -48,7 +51,9 @@
   .nav .logo img { height: 52px; width: auto; }
   .links { display: flex; gap: 26px; flex: 1; font-size: .9375rem; color: var(--mute); }
   .links a { padding: 6px 0; transition: color .2s; }
-  .nav-cta { display: flex; gap: 8px; }
+  .nav-cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .nav-cta .lang { font-size: .875rem; color: var(--mute); padding: 6px 10px; }
+  @media (hover: hover) { .nav-cta .lang:hover { color: var(--ink); } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: .9375rem; font-weight: 500; transition: transform .16s var(--ease-out), background .2s, box-shadow .2s; }
   .btn:active { transform: scale(.97); }
   .btn.dark { background: var(--navy); color: var(--white); }
@@ -205,12 +210,13 @@
     <div class="wrap">
       <a class="logo" href="/" aria-label="星晖科创 首页"><img src="/assets/logo_plain.svg" alt="星晖科创"></a>
       <nav class="links" aria-label="主导航"><a href="/">首页</a><a href="#features">功能</a><a href="#download">下载</a></nav>
-      <div class="nav-cta"><a class="btn dark" href="#download">下载 XHTI Fetch</a></div>
+      <div class="nav-cta"><a class="lang" data-lang href="/en/fetch/" hreflang="en" lang="en">English</a><a class="btn dark" href="#download">下载 XHTI Fetch</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
     <a href="/">首页</a><a href="#features">功能</a><a href="#download">下载</a>
+    <a data-lang href="/en/fetch/" hreflang="en" lang="en">English</a>
     <a class="btn dark big" href="#download">下载 XHTI Fetch</a>
   </div>
 

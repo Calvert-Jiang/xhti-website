@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F3">
+<title>XHTI Fetch — Just hand it the link</title>
+<meta name="description" content="XHTI Fetch is the first of the XHTI Tools: paste a link to download videos, galleries and files. It picks the engine and switches if one fails. Free for Windows, macOS and Linux.">
+<link rel="canonical" href="https://www.xhti.com.cn/en/fetch/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/fetch/">
+<link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/fetch/">
+<link rel="alternate" hreflang="x-default" href="https://www.xhti.com.cn/fetch/">
+<link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xinghui XHTI">
+<meta property="og:title" content="XHTI Fetch — Just hand it the link">
+<meta property="og:description" content="Paste a link to download videos, galleries and files. Engines are picked and swapped automatically. Free for Windows, macOS and Linux.">
+<meta property="og:url" content="https://www.xhti.com.cn/en/fetch/">
+<meta property="og:image" content="https://www.xhti.com.cn/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XHTI Fetch","alternateName":"Xinghui Downloader","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"url":"https://www.xhti.com.cn/fetch/","publisher":{"@type":"Organization","name":"Xinghui XHTI","url":"https://www.xhti.com.cn/"}}
+</script>
+<style>
+  
+  :root {
+    --paper: #F7F6F3; --paper-2: #EFEDE7; --white: #FFFFFF; --ink: #17181C; --mute: #66655F; --dim: #9A978E;
+    --line: #E3E0D8; --navy: #16203A; --navy-2: #22305A; --gold: #D9B77E; --gold-text: #8A5A12; --gold-soft: #F6EEDF;
+    --green: #2E7D57; --ring: #2F6FEB;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "New York", ui-serif, Georgia, serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, svg { display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 10px; }
+  .serif { font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+
+  
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(247,246,243,.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 transparent; transition: box-shadow .3s; }
+  .nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 72px; gap: 28px; }
+  .nav .logo img { height: 52px; width: auto; }
+  .links { display: flex; gap: 26px; flex: 1; font-size: .9375rem; color: var(--mute); }
+  .links a { padding: 6px 0; transition: color .2s; }
+  .nav-cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .nav-cta .lang { font-size: .875rem; color: var(--mute); padding: 6px 10px; }
+  @media (hover: hover) { .nav-cta .lang:hover { color: var(--ink); } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: .9375rem; font-weight: 500; transition: transform .16s var(--ease-out), background .2s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.dark { background: var(--navy); color: var(--white); }
+  .btn.line { box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  .btn.big { height: 52px; padding: 0 24px; font-size: 1rem; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .menu-btn { display: none; width: 44px; height: 44px; margin-left: auto; margin-right: -10px; place-items: center; border-radius: 10px; }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease-out); }
+  .menu-btn span + span { margin-top: 5px; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .sheet { position: fixed; inset: 72px 0 auto 0; z-index: 19; background: rgba(247,246,243,.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 8px 24px 24px; box-shadow: 0 1px 0 var(--line), 0 20px 40px rgba(0,0,0,.06);
+    opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s; }
+  .sheet.open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s var(--ease-out), transform .3s var(--ease-out), visibility 0s; }
+  .sheet a:not(.btn) { display: flex; align-items: center; min-height: 52px; font-size: 1.125rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .sheet .btn { width: 100%; margin-top: 16px; }
+  @media (hover: hover) {
+    .links a:hover { color: var(--ink); }
+    .btn.dark:hover { background: var(--navy-2); }
+    .btn.line:hover { box-shadow: inset 0 0 0 1px #CDC9BF; }
+  }
+
+  
+  .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 104px); }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--mute); padding: 4px 12px 4px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  .crumb b { font-weight: 600; font-size: .75rem; color: var(--gold-text); background: var(--gold-soft); border-radius: 999px; padding: 2px 8px; }
+  .hero h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 1.1; margin: 22px 0 6px; }
+  .hero h1 small { display: block; font-size: .42em; color: var(--mute); font-weight: 500; letter-spacing: .04em; margin-top: 10px; }
+  .hero .lead { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--mute); max-width: 26em; margin-top: 18px; text-wrap: pretty; }
+  .get { display: grid; gap: 10px; margin-top: 32px; max-width: 380px; }
+  .get .btn.big { justify-content: flex-start; }
+  .get .btn.big .sub { margin-left: auto; font-size: .8125rem; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: .8125rem; color: var(--mute); }
+  .meta a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  @media (hover: hover) { .meta a:hover { color: var(--ink); text-decoration-color: currentColor; } }
+
+  
+  .app { position: relative; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(22,32,58,.28); overflow: hidden; }
+  .app-bar { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2DED5; }
+  .app-bar span { margin: 0 auto; transform: translateX(-24px); font-size: .75rem; font-weight: 500; color: var(--mute); }
+  .app-body { display: grid; grid-template-columns: 76px 1fr; min-height: 400px; }
+  .rail { border-right: 1px solid var(--line); background: var(--paper); padding: 14px 8px; display: grid; align-content: start; gap: 6px; }
+  .rail div { display: grid; justify-items: center; gap: 3px; padding: 8px 0; border-radius: 10px; font-size: .6875rem; color: var(--mute); }
+  .rail div svg { width: 18px; height: 18px; }
+  .rail div.on { background: var(--white); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+  .pane { padding: 22px 22px 18px; min-width: 0; }
+  .pane h3 { font: 700 1.375rem/1.2 var(--serif); }
+  .input { display: flex; align-items: center; gap: 10px; margin-top: 16px; height: 46px; padding: 0 6px 0 12px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: .8125rem; }
+  .input > svg { width: 16px; height: 16px; color: var(--dim); flex: none; }
+  .input .url { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; color: var(--dim); font-family: var(--mono); font-size: .75rem; }
+  .input .url.typed { color: var(--ink); }
+  .input .url::after { content: ""; display: inline-block; width: 1px; height: 1em; background: var(--ink); vertical-align: -2px; margin-left: 1px; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .input b { height: 34px; padding: 0 14px; border-radius: 9px; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 500; font-size: .8125rem; transition: transform .16s var(--ease-out); }
+  .input b.press { transform: scale(.94); }
+  .opts { display: flex; gap: 6px; margin: 10px 0 14px; font-size: .75rem; color: var(--mute); }
+  .opts span { padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+  .tasks { display: grid; }
+  .task { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: .8125rem; }
+  .task .th { width: 52px; height: 34px; border-radius: 7px; display: grid; place-items: center; color: rgba(255,255,255,.9); }
+  .task .th svg { width: 12px; height: 12px; }
+  .task .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .task .s { display: flex; gap: 12px; color: var(--mute); font-size: .75rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .task .s .ok { color: var(--green); }
+  .bar { height: 3px; border-radius: 2px; background: var(--paper-2); margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--navy); border-radius: inherit; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .25s linear; }
+  .task.done .bar i { background: var(--green); }
+  .task.new { animation: task-in .45s var(--ease-out) both; }
+  @keyframes task-in { from { opacity: 0; transform: translateY(-6px); } }
+
+  
+  .section { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .section.tint { background: var(--paper-2); border-top: 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto; }
+  .head h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; }
+  .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
+
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .feat { padding: 26px 24px; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+  .feat svg { width: 26px; height: 26px; color: var(--gold-text); }
+  .feat h3 { font: 700 1.1875rem/1.3 var(--serif); margin: 16px 0 6px; }
+  .feat p { color: var(--mute); font-size: .9375rem; }
+
+  
+  .relay { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .relay span { height: 36px; padding: 0 14px; border-radius: 10px; display: grid; place-items: center; font: 500 .8125rem/1 var(--mono); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); color: var(--mute); transition: background .35s, color .35s, box-shadow .35s; }
+  .relay span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
+  .relay span.skip { color: var(--dim); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+
+  
+  .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; }
+  .plat { display: flex; flex-direction: column; padding: 26px 24px 24px; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+  .plat .os { display: flex; align-items: center; gap: 10px; }
+  .plat .os svg { width: 22px; height: 22px; }
+  .plat h3 { font-size: 1.125rem; font-weight: 600; }
+  .plat .tag { margin-left: auto; font-size: .75rem; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: #E6F2EB; color: var(--green); }
+  .plat .tag.soon { background: var(--paper); color: var(--mute); }
+  .plat p { color: var(--mute); font-size: .9375rem; margin: 12px 0 20px; flex: 1; }
+  .plat .btn { width: 100%; }
+  .plat .btn + .btn { margin-top: 8px; }
+  .plat code, .notes code { font: .8125rem var(--mono); background: var(--paper); padding: 1px 5px; border-radius: 5px; }
+  .plat.here { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .get .ico { display: contents; }
+  .plat .btn .sub { margin-left: auto; font-size: .8125rem; opacity: .65; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .plat.off { background: transparent; }
+
+  .notes { max-width: 720px; margin: 48px auto 0; display: grid; gap: 10px; font-size: .875rem; color: var(--mute); }
+  .notes li { list-style: none; padding-left: 18px; position: relative; }
+  .notes li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .notes a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: .875rem; color: var(--mute); }
+  .fcols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+  .fcols img { height: 52px; width: auto; margin-bottom: 10px; }
+  .fcols h4 { color: var(--ink); font-size: .875rem; font-weight: 600; margin-bottom: 10px; }
+  .fcols a, .fcols p { display: block; padding: 3px 0; }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 36px; font-size: .8125rem; }
+  @media (hover: hover) { .fcols a:hover { color: var(--ink); } }
+
+  .enter { animation: enter .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .links, .nav-cta { display: none; }
+    .menu-btn { display: grid; }
+    .hero { grid-template-columns: 1fr; }
+    .get { max-width: none; }
+    .feats, .dl { grid-template-columns: 1fr; }
+    .fcols { grid-template-columns: 1fr 1fr; }
+    .fcols > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .app-body { grid-template-columns: 1fr; min-height: 360px; }
+    .rail { display: none; }
+    .pane { padding: 18px 16px 14px; }
+  }
+  @media (min-width: 901px) { .sheet { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .task.new { animation: fade .3s ease both; }
+    @keyframes fade { from { opacity: 0; } }
+    .reveal, .sheet { transform: none; }
+    .input .url::after { animation: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .nav, .sheet { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="/en/" aria-label="XHTI home"><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"></a>
+      <nav class="links" aria-label="Main"><a href="/en/">Home</a><a href="#features">Features</a><a href="#download">Download</a></nav>
+      <div class="nav-cta"><a class="lang" data-lang href="/fetch/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn dark" href="#download">Get XHTI Fetch</a></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <a href="/en/">Home</a><a href="#features">Features</a><a href="#download">Download</a>
+    <a data-lang href="/fetch/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <a class="btn dark big" href="#download">Get XHTI Fetch</a>
+  </div>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="crumb enter" style="--i:0"><b>XHTI Tools</b>First in the series</span>
+        <h1 class="serif enter" style="--i:1">XHTI Fetch<small>Xinghui Downloader</small></h1>
+        <p class="lead enter" style="--i:2">Paste a link and it downloads: videos, galleries, files. No engine to choose. It picks the best one for the site, and tries the next if that fails.</p>
+        <div class="get enter" style="--i:3">
+          <a class="btn dark big js-dl" id="heroDl" data-kind="windows-setup" href="https://dl.xhti.com.cn/fetch/latest/windows-setup">
+            <span class="ico" id="heroIco"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3.2l5.7-.8v5.2H1zM7.4 2.3L15 1.2v6.4H7.4zM1 8.4h5.7v5.2L1 12.8zM7.4 8.4H15v6.4l-7.6-1.1z"/></svg></span>
+            <span id="heroTxt">Download for Windows</span><span class="sub js-size"></span>
+          </a>
+        </div>
+        <div class="meta enter" style="--i:4"><span class="js-ver">Free</span><span>Windows · macOS · Linux</span><a href="#download">Other systems and extension</a></div>
+      </div>
+
+      <figure class="app enter" style="--i:2" id="app" aria-label="XHTI Fetch interface preview">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>XHTI Fetch</span></div>
+        <div class="app-body" aria-hidden="true">
+          <div class="rail">
+            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg>Download</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg>Browser</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</div>
+          </div>
+          <div class="pane">
+            <h3>Download</h3>
+            <div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="url" id="url">Paste one or more links</span><b id="go">Download</b></div>
+            <div class="opts"><span>Best quality</span><span>Auto engine</span></div>
+            <div class="tasks" id="tasks"></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section tint" id="features">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="serif reveal">Just hand it the link</h2>
+          <p class="reveal" style="--i:1">It takes care of the rest.</p>
+        </div>
+        <div class="relay reveal" id="relay" aria-label="Download engines: yt-dlp, lux, gallery-dl, N_m3u8DL-RE, aria2">
+          <span>yt-dlp</span><span>lux</span><span>gallery-dl</span><span>N_m3u8DL-RE</span><span>aria2</span>
+        </div>
+        <div class="feats">
+          <div class="feat reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg><h3>Engine relay</h3><p>Five engines, ordered for each site. If one fails, the next takes over.</p></div>
+          <div class="feat reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Sign in once</h3><p>Sign in with the built-in browser and save it. Later downloads use that login, for HD on Bilibili and more.</p></div>
+          <div class="feat reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9 9l4 2-4 2z"/></svg><h3>Find video links</h3><p>Play a video in the built-in browser and its m3u8 and mp4 addresses are listed for you.</p></div>
+          <div class="feat reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8 21h8M10 9.5l4 2-4 2z"/></svg><h3>Editor friendly</h3><p>Prefers H.264 at the same quality, so editors and Windows players just open it.</p></div>
+          <div class="feat reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><h3>Faster with threads</h3><p>aria2 downloads in parallel. One Bilibili video went from hundreds of KB/s to tens of MB/s.</p></div>
+          <div class="feat reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a2 2 0 0 1 4 0V6h4v4h-1.5a2 2 0 0 0 0 4H17v4h-4v-1.5a2 2 0 0 0-4 0V18H5v-4h1.5a2 2 0 0 0 0-4H5V6h4z"/></svg><h3>Browser extension</h3><p>One click in Chrome or Edge sends the current page over, and can sync your browser login.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="serif reveal">Download</h2>
+          <p class="reveal" style="--i:1"><span class="js-ver2">Free to use. </span>Common engines are bundled, so it works right after install.</p>
+        </div>
+        <div class="dl">
+          <div class="plat reveal" style="--i:0" id="p-windows">
+            <div class="os"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3.2l5.7-.8v5.2H1zM7.4 2.3L15 1.2v6.4H7.4zM1 8.4h5.7v5.2L1 12.8zM7.4 8.4H15v6.4l-7.6-1.1z"/></svg><h3>Windows</h3><span class="tag">aria2 included</span></div>
+            <p>Windows 10 / 11, 64-bit. Run the installer, or unzip the portable build and carry it on a USB stick.</p>
+            <a class="btn dark big js-dl" data-kind="windows-setup" href="https://dl.xhti.com.cn/fetch/latest/windows-setup">Installer .exe<span class="sub js-size"></span></a>
+            <a class="btn line big js-dl" data-kind="windows-portable" href="https://dl.xhti.com.cn/fetch/latest/windows-portable">Portable .zip<span class="sub js-size"></span></a>
+          </div>
+          <div class="plat reveal" style="--i:1" id="p-macos">
+            <div class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><h3>macOS</h3><span class="tag">Apple silicon / Intel</span></div>
+            <p>Open the .dmg and drag XHTI Fetch into Applications. The first time, right-click it and choose Open.</p>
+            <a class="btn dark big js-dl" data-kind="macos" href="https://dl.xhti.com.cn/fetch/latest/macos">Download .dmg<span class="sub js-size"></span></a>
+          </div>
+          <div class="plat reveal" style="--i:0" id="p-linux">
+            <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><h3>Linux</h3><span class="tag soon">x64</span></div>
+            <p>Unpack and run <code>xhti_fetch</code>. No built-in browser yet (use the extension to sync logins). Install aria2 with your package manager.</p>
+            <a class="btn line big js-dl" data-kind="linux" href="https://dl.xhti.com.cn/fetch/latest/linux">Download .tar.gz<span class="sub js-size"></span></a>
+          </div>
+          <div class="plat reveal" style="--i:1" id="p-ext">
+            <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a2 2 0 0 1 4 0V6h4v4h-1.5a2 2 0 0 0 0 4H17v4h-4v-1.5a2 2 0 0 0-4 0V18H5v-4h1.5a2 2 0 0 0 0-4H5V6h4z"/></svg><h3>Browser extension</h3><span class="tag soon">Chrome / Edge</span></div>
+            <p>Unzip to a folder you will keep. On the extensions page turn on Developer mode, choose Load unpacked, then pair with the 6-digit code from the app.</p>
+            <a class="btn line big js-dl" data-kind="extension" href="https://dl.xhti.com.cn/fetch/latest/extension">Download .zip<span class="sub js-size"></span></a>
+          </div>
+        </div>
+        <ul class="notes reveal">
+          <li>Downloads go through our mirror, which is faster in mainland China. You can also use the <a href="https://github.com/Calvert-Jiang/xhti-fetch/releases/latest" target="_blank" rel="noopener">GitHub releases page</a>. The source code is on GitHub too.</li>
+          <li>The builds are not code-signed yet. If Windows says it protected your PC, choose More info → Run anyway. If a Mac says the app is damaged, run this in Terminal: <code>xattr -cr "/Applications/XHTI Fetch.app"</code></li>
+          <li>The app checks for updates and shows a red dot on Settings when there is one.</li>
+          <li>Only download what you have the right to keep, for personal study and reference. XHTI Fetch does not and cannot break DRM.</li>
+          <li>Logins stay on your own computer and are never uploaded. Each engine is a separate open-source program owned by its authors.</li>
+          <li>Questions or suggestions: <a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
+        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="/en/#products">Xinghui Video</a></div>
+        <div><h4>More</h4><a href="/en/#beliefs">About us</a><a href="https://github.com/Calvert-Jiang/xhti-fetch" target="_blank" rel="noopener">XHTI Fetch source</a></div>
+        <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
+      </div>
+      <div class="legal"><span>© 2024–2026 Xinghui XHTI</span><span>xhti.com.cn</span></div>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+ 
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = $('#menuBtn'), sheet = $('#sheet');
+  const setMenu = (open) => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    sheet.classList.toggle('open', open);
+    sheet.setAttribute('aria-hidden', !open);
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+ 
+  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const os = /Mac/i.test(plat) && !/iPhone|iPad/i.test(ua) ? 'macos' : (/Linux/i.test(plat) && !/Android/i.test(ua) ? 'linux' : 'windows');
+  if (os !== 'windows') {
+    const hero = $('#heroDl');
+    hero.dataset.kind = os;
+    hero.href = `https://dl.xhti.com.cn/fetch/latest/${os}`;
+    $('#heroTxt').textContent = os === 'macos' ? 'Download for macOS' : 'Download for Linux';
+    $('#heroIco').innerHTML = $(`#p-${os} .os svg`).outerHTML;
+  }
+  $(`#p-${os}`).classList.add('here');
+
+ 
+  const mb = (n) => n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${Math.round(n / 1048576)} MB`;
+  fetch(`https://dl.xhti.com.cn/fetch/latest-${Math.floor(Date.now() / 300000)}.json`).then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d || !d.version) return;
+    document.querySelectorAll('.js-ver').forEach((el) => el.textContent = `v${d.version} · Free`);
+    document.querySelectorAll('.js-ver2').forEach((el) => el.textContent = `Latest version v${d.version}, free to use. `);
+    document.querySelectorAll('.js-dl').forEach((a) => {
+      const f = d.files.find((x) => x.kind === a.dataset.kind);
+      if (!f) return;
+      a.href = f.url;
+      const s = $('.js-size', a); if (s && f.size) s.textContent = mb(f.size);
+    });
+  }).catch(() => {});
+
+ 
+  const SAMPLES = [
+    { url: 'https://www.bilibili.com/video/BV1xx411c7mD', title: '[4K] West Lake in autumn, one take', size: 386, color: ['#4A6FA5', '#22305A'] },
+    { url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', title: 'Big Buck Bunny 60fps 4K', size: 642, color: ['#7A9E7E', '#2F4F3A'] },
+    { url: 'https://example.com/live/index.m3u8', title: 'index.m3u8', size: 128, color: ['#B08D57', '#5A4320'] },
+  ];
+  const urlEl = $('#url'), go = $('#go'), tasks = $('#tasks');
+  const thumb = (c) => `<div class="th" style="background:linear-gradient(135deg,${c[0]},${c[1]})"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></div>`;
+  const addTask = (s, done) => {
+    const el = document.createElement('div');
+    el.className = 'task new' + (done ? ' done' : '');
+    el.innerHTML = `${thumb(s.color)}<div style="min-width:0"><div class="t">${s.title}</div><div class="s"></div><div class="bar"><i style="--p:${done ? 1 : 0}"></i></div></div>`;
+    tasks.prepend(el);
+    while (tasks.children.length > 4) tasks.lastElementChild.remove();
+    return el;
+  };
+  const setStatus = (el, html) => { $('.s', el).innerHTML = html; };
+
+ 
+  [SAMPLES[2], SAMPLES[1]].forEach((s) => setStatus(addTask(s, true), `<span class="ok">✓ Done</span><span>${s.size} MB</span>`));
+  tasks.querySelectorAll('.task').forEach((t) => t.classList.remove('new'));
+
+  if (reduce) return;
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($('#app'));
+
+  const type = async (text) => {
+    urlEl.classList.add('typed'); urlEl.textContent = '';
+    for (const ch of text) { urlEl.textContent += ch; await wait(18); }
+  };
+  (async () => {
+    let k = 0;
+    await wait(1200);
+    for (;;) {
+      while (!visible || document.hidden) await wait(400);
+      const s = SAMPLES[k++ % SAMPLES.length];
+      await type(s.url);
+      await wait(300);
+      go.classList.add('press'); await wait(140); go.classList.remove('press');
+      urlEl.classList.remove('typed'); urlEl.textContent = 'Paste one or more links';
+      const el = addTask(s, false);
+      const bar = $('.bar i', el);
+      setStatus(el, '<span>Preparing</span>');
+      await wait(600);
+      const total = 3200;
+      for (let t = 0; t <= total; t += 100) {
+        const p = 1 - Math.pow(1 - t / total, 1.6);
+        bar.style.setProperty('--p', p.toFixed(3));
+        const speed = (28 + Math.sin(t / 300) * 6).toFixed(1);
+        setStatus(el, `<span>${Math.round(p * 100)}%</span><span>${speed} MB/s</span><span>ETA ${Math.max(0, Math.ceil((total - t) / 1000))} s</span>`);
+        await wait(100);
+      }
+      el.classList.add('done');
+      setStatus(el, `<span class="ok">✓ Done</span><span>${s.size} MB</span>`);
+      await wait(2600);
+    }
+  })();
+
+ 
+  const relay = [...document.querySelectorAll('#relay span')];
+  let ri = 0, rt = null;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !rt) rt = setInterval(() => {
+      relay.forEach((s) => s.classList.remove('on', 'skip'));
+      const step = ri++ % 6;
+      if (step === 5) { relay[0].classList.add('skip'); relay[1].classList.add('on'); }
+      else relay[step % relay.length].classList.add('on');
+    }, 1100);
+    else if (!e.isIntersecting && rt) { clearInterval(rt); rt = null; }
+  }).observe($('#relay'));
+})();
+</script>
+</body>
+</html>
