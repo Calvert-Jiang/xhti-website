@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F6F3">
 <title>Xinghui XHTI — Follow the starlight, build what lasts</title>
-<meta name="description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch) and Xinghui Video.">
+<meta name="description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
 <link rel="canonical" href="https://www.xhti.com.cn/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/">
 <link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xinghui XHTI">
 <meta property="og:title" content="Xinghui XHTI — Follow the starlight, build what lasts">
-<meta property="og:description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch) and Xinghui Video.">
+<meta property="og:description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
 <meta property="og:url" content="https://www.xhti.com.cn/en/">
 <meta property="og:image" content="https://www.xhti.com.cn/og.png">
 <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@
   .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
 
   
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; max-width: 840px; margin-inline: auto; }
   .prod { display: flex; flex-direction: column; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease-out); }
   .prod .shot { height: 200px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
   .prod .txt { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
@@ -168,6 +168,13 @@
   .tools span { width: 46px; height: 46px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; color: var(--mute); transition: background .4s, color .4s; }
   .tools span svg { width: 20px; height: 20px; }
   .tools span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
+  
+  .server { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-content: center; justify-items: center; gap: 8px; }
+  .server b { font: 500 .875rem/1 var(--mono); color: var(--white); }
+  .server em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: .75rem; color: var(--gold); }
+  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .server em::before { animation: none; } }
   .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
   .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
   .video i svg { width: 14px; height: 14px; margin-left: 2px; }
@@ -291,6 +298,7 @@
       <div class="cap">From Xinghui</div>
       <a class="chip" href="https://xenon.xhti.com.cn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Xenon <small>Live</small></a>
       <a class="chip" href="/en/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch is out</small></a>
+      <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>Under maintenance</small></a>
       <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>Xinghui Video <small>Coming soon</small></a>
     </div>
 
@@ -318,6 +326,10 @@
             <div class="txt"><span class="tag live">First tool released</span><h3>XHTI Tools</h3><p>Our series of tools. First up is XHTI Fetch: paste a link and download, with the engine picked for you.</p><span class="more">Meet XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
           <div class="prod reveal" style="--i:2">
+            <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>Under maintenance</em></div></div>
+            <div class="txt"><span class="tag">Under maintenance</span><h3>XHTI Games</h3><p>Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.</p><span class="more">Opening later</span></div>
+          </div>
+          <div class="prod reveal" style="--i:3">
             <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
             <div class="txt"><span class="tag">Coming soon</span><h3>Xinghui Video</h3><p>Coming to Bilibili: science explainers, Minecraft and seamless edits, for the curious.</p><span class="more">See you on Bilibili</span></div>
           </div>
@@ -356,7 +368,7 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
-        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="#products">Xinghui Video</a></div>
+        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="#products">XHTI Games</a><a href="#products">Xinghui Video</a></div>
         <div><h4>More</h4><a href="#beliefs">About us</a><p>Bilibili (coming soon)</p></div>
         <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>

@@ -28,7 +28,7 @@ T = {
   '星晖视频': 'Xinghui Video',
   # ── 首页 ──
   '星晖科创 XHTI — 循星光而行，做长久的事': 'Xinghui XHTI — Follow the starlight, build what lasts',
-  '星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）与星晖视频，以耐心打磨作品。': 'Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch) and Xinghui Video.',
+  '星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）、XHTI Games 与星晖视频，以耐心打磨作品。': 'Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.',
   '登录 Xenon': 'Sign in to Xenon',
   '循星光而行，': 'Follow the starlight.',
   '做长久的事。': 'Build what lasts.',
@@ -81,6 +81,9 @@ T = {
   '无论疑问、想法，或只是一声问候，都欢迎来信。': 'Questions, ideas or just a hello: write to us.',
   '写信给我们': 'Email us',
   'B 站（即将开通）': 'Bilibili (coming soon)',
+  '维护中': 'Under maintenance',
+  '稍后开放': 'Opening later',
+  '星晖的游戏角落。首个是 Minecraft Java 版服务器，地址 mc.xhti.com.cn。': 'Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.',
   # ── XHTI Fetch ──
   'XHTI Fetch 星晖下载 — 把链接交给它': 'XHTI Fetch — Just hand it the link',
   'XHTI Fetch（星晖下载）是星晖科创 XHTI Tools 系列的第一个工具：粘贴链接就能下载视频、图集和文件，多个下载内核自动挑选、失败自动换。免费，支持 Windows、macOS 和 Linux。': 'XHTI Fetch is the first of the XHTI Tools: paste a link to download videos, galleries and files. It picks the engine and switches if one fails. Free for Windows, macOS and Linux.',

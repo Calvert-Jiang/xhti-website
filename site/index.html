@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F6F3">
 <title>星晖科创 XHTI — 循星光而行，做长久的事</title>
-<meta name="description" content="星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）与星晖视频，以耐心打磨作品。">
+<meta name="description" content="星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）、XHTI Games 与星晖视频，以耐心打磨作品。">
 <link rel="canonical" href="https://www.xhti.com.cn/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/">
 <link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星晖科创 XHTI">
 <meta property="og:title" content="星晖科创 XHTI — 循星光而行，做长久的事">
-<meta property="og:description" content="星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）与星晖视频，以耐心打磨作品。">
+<meta property="og:description" content="星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖内部虚拟金融 Xenon、工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）、XHTI Games 与星晖视频，以耐心打磨作品。">
 <meta property="og:url" content="https://www.xhti.com.cn/">
 <meta property="og:image" content="https://www.xhti.com.cn/og.png">
 <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@
   .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
 
   /* 产品三张卡，每张里面放一个小界面示意喵～ */
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; max-width: 840px; margin-inline: auto; }
   .prod { display: flex; flex-direction: column; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease-out); }
   .prod .shot { height: 200px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
   .prod .txt { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
@@ -168,6 +168,13 @@
   .tools span { width: 46px; height: 46px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; color: var(--mute); transition: background .4s, color .4s; }
   .tools span svg { width: 20px; height: 20px; }
   .tools span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
+  /* XHTI Games 卡片：服务器地址牌，黄点慢慢闪表示维护中喵～ */
+  .server { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-content: center; justify-items: center; gap: 8px; }
+  .server b { font: 500 .875rem/1 var(--mono); color: var(--white); }
+  .server em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: .75rem; color: var(--gold); }
+  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .server em::before { animation: none; } }
   .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
   .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
   .video i svg { width: 14px; height: 14px; margin-left: 2px; }
@@ -290,6 +297,7 @@
       <div class="cap">星晖旗下</div>
       <a class="chip" href="https://xenon.xhti.com.cn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Xenon <small>已上线</small></a>
       <a class="chip" href="/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch 已发布</small></a>
+      <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>维护中</small></a>
       <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>星晖视频 <small>即将推出</small></a>
     </div>
 
@@ -317,6 +325,10 @@
             <div class="txt"><span class="tag live">首个工具已发布</span><h3>XHTI Tools</h3><p>星晖的工具系列。第一件是 XHTI Fetch（星晖下载）：粘贴链接就能下，内核自动挑选。</p><span class="more">了解 XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
           <div class="prod reveal" style="--i:2">
+            <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>维护中</em></div></div>
+            <div class="txt"><span class="tag">维护中</span><h3>XHTI Games</h3><p>星晖的游戏角落。首个是 Minecraft Java 版服务器，地址 mc.xhti.com.cn。</p><span class="more">稍后开放</span></div>
+          </div>
+          <div class="prod reveal" style="--i:3">
             <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
             <div class="txt"><span class="tag">即将推出</span><h3>星晖视频</h3><p>未来在 B 站更新，以科普、MC 与无缝剪辑，安放好奇心。</p><span class="more">B 站见</span></div>
           </div>
@@ -355,7 +367,7 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="星晖科创"><p>循星光而行，做长久的事。</p></div>
-        <div><h4>产品</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/fetch/">XHTI Fetch</a><a href="#products">星晖视频</a></div>
+        <div><h4>产品</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/fetch/">XHTI Fetch</a><a href="#products">XHTI Games</a><a href="#products">星晖视频</a></div>
         <div><h4>了解</h4><a href="#beliefs">关于星晖</a><p>B 站（即将开通）</p></div>
         <div><h4>联系</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
