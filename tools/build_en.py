@@ -81,8 +81,7 @@ T = {
   '无论疑问、想法，或只是一声问候，都欢迎来信。': 'Questions, ideas or just a hello: write to us.',
   '写信给我们': 'Email us',
   'B 站（即将开通）': 'Bilibili (coming soon)',
-  '维护中': 'Under maintenance',
-  '稍后开放': 'Opening later',
+  '已开放': 'Open',
   '星晖的游戏角落。首个是 Minecraft Java 版服务器，地址 mc.xhti.com.cn。': 'Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.',
   # ── XHTI Games 页面 ──
   'XHTI Games — Minecraft 服务器': 'XHTI Games — Minecraft server',
@@ -92,7 +91,7 @@ T = {
   '第一个服务器': 'First server',
   '枪械、建筑、铁路和语音都装好了。下载整合包，进来一起玩。': 'Guns, building, trains and voice chat are all set up. Grab the modpack and come play.',
   '看详细教程（Wiki）': 'Full guide (Wiki, Chinese)',
-  '服务器维护中': 'Server under maintenance',
+  '服务器已开放': 'Server open',
   '复制地址': 'Copy address',
   '已复制': 'Copied',
   '版本': 'Version',

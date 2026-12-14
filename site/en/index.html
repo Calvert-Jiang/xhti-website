@@ -172,9 +172,7 @@
   .server { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-content: center; justify-items: center; gap: 8px; }
   .server b { font: 500 .875rem/1 var(--mono); color: var(--white); }
   .server em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: .75rem; color: var(--gold); }
-  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: blink 2s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .35; } }
-  @media (prefers-reduced-motion: reduce) { .server em::before { animation: none; } }
+  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5CC98F; }
   .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
   .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
   .video i svg { width: 14px; height: 14px; margin-left: 2px; }
@@ -298,7 +296,7 @@
       <div class="cap">From Xinghui</div>
       <a class="chip" href="https://xenon.xhti.com.cn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Xenon <small>Live</small></a>
       <a class="chip" href="/en/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch is out</small></a>
-      <a class="chip" href="/en/games/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>Under maintenance</small></a>
+      <a class="chip" href="/en/games/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>Server open</small></a>
       <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>Xinghui Video <small>Coming soon</small></a>
     </div>
 
@@ -326,8 +324,8 @@
             <div class="txt"><span class="tag live">First tool released</span><h3>XHTI Tools</h3><p>Our series of tools. First up is XHTI Fetch: paste a link and download, with the engine picked for you.</p><span class="more">Meet XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
           <a class="prod reveal" href="/en/games/" style="--i:2">
-            <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>Under maintenance</em></div></div>
-            <div class="txt"><span class="tag">Under maintenance</span><h3>XHTI Games</h3><p>Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.</p><span class="more">Get the modpack<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+            <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>Open</em></div></div>
+            <div class="txt"><span class="tag live">Open</span><h3>XHTI Games</h3><p>Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.</p><span class="more">Get the modpack<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
           <div class="prod reveal" style="--i:3">
             <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
