@@ -64,3 +64,9 @@ tools/deploy.sh
 见 [LICENSE](LICENSE)喵～
 - 代码（HTML / CSS / JS / 脚本）用 MIT 协议喵～
 - 星晖科创 / XHTI / Xenon 的名字、标志、图标，以及网站上的文字和图片，保留所有权利，不能拿去直接用喵～
+
+## XHTI Games
+
+- 页面：`site/games/index.html`（英文版由 `tools/build_en.py` 生成）
+- 下载文件在 R2 桶 `xhti-mc`，地址 `https://dl.xhti.com.cn/mc/<文件名>`；更新要换新文件名
+- 详细教程是另一个站：wiki.xhti.com.cn（源文件在 `XHTI Games/Minecraft Server/wiki/`）

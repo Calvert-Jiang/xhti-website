@@ -4,7 +4,7 @@
 import pathlib, re, sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
-PAGES = ['index.html', 'fetch/index.html', '404.html']
+PAGES = ['index.html', 'fetch/index.html', 'games/index.html', '404.html']
 
 # 中文 → 英文。按长度从长到短替换；英文里的撇号用 ’，不然会截断 JS 字符串喵～
 T = {
@@ -84,6 +84,48 @@ T = {
   '维护中': 'Under maintenance',
   '稍后开放': 'Opening later',
   '星晖的游戏角落。首个是 Minecraft Java 版服务器，地址 mc.xhti.com.cn。': 'Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.',
+  # ── XHTI Games 页面 ──
+  'XHTI Games — Minecraft 服务器': 'XHTI Games — Minecraft server',
+  '星晖科创 XHTI 的 Minecraft Java 版服务器：1.21.1 Fabric，地址 mc.xhti.com.cn。这里下载整合包和懒人包。': 'The Xinghui XHTI Minecraft Java Edition server: 1.21.1 Fabric at mc.xhti.com.cn. Download the modpack and ready-made packs here.',
+  '下载整合包': 'Get the modpack',
+  '进服': 'Join',
+  '第一个服务器': 'First server',
+  '枪械、建筑、铁路和语音都装好了。下载整合包，进来一起玩。': 'Guns, building, trains and voice chat are all set up. Grab the modpack and come play.',
+  '看详细教程（Wiki）': 'Full guide (Wiki, Chinese)',
+  '服务器维护中': 'Server under maintenance',
+  '复制地址': 'Copy address',
+  '已复制': 'Copied',
+  '版本': 'Version',
+  'Java 版 1.21.1 Fabric': 'Java Edition 1.21.1 Fabric',
+  '内存': 'Memory',
+  '至少分配 3 GB': 'At least 3 GB',
+  '验证': 'Account',
+  '正版或 LittleSkin': 'Official or LittleSkin',
+  '需要白名单': 'Whitelist required',
+  '懒人包自带启动器。已经有启动器的话，只下整合包就行。': 'Ready-made packs include a launcher. If you already have one, just get the modpack.',
+  '试用版': 'Beta',
+  '解压后双击「开始游戏」。启动器是 PCL；也可以用 HMCL 版。': 'Unzip and double-click the .bat file. Uses the PCL launcher; the HMCL pack works too.',
+  'PCL 懒人包': 'PCL pack',
+  'HMCL 懒人包。要先装好 Java 21。': 'HMCL pack. Install Java 21 first.',
+  'HMCL 懒人包': 'HMCL pack',
+  '整合包': 'Modpack',
+  '已经装了 HMCL 的话，导入这个文件就行。': 'Already have HMCL? Just import this file.',
+  '懒人包还没有在实机上完整测试过，打不开的话照 ': 'The packs are not fully tested yet. If one fails, follow the ',
+  'Wiki 教程': 'Wiki guide',
+  ' 自己装。': ' and install by hand.',
+  '安装包里不带游戏本体，第一次启动需要联网下载。': 'The game itself is not included; the first launch downloads it.',
+  'XHTI 不鼓励使用盗版，能力允许的话请购买正版 Minecraft。': 'XHTI does not encourage piracy. Please buy Minecraft if you can.',
+  '本站不是 Mojang 或 Microsoft 的官方网站。': 'This is not an official Mojang or Microsoft website.',
+  '怎么进服': 'How to join',
+  '图文步骤都在 Wiki 里。': 'Step-by-step pictures are in the Wiki (Chinese).',
+  '装好游戏': 'Install',
+  '用懒人包或整合包。': 'Use a ready-made pack or the modpack. ',
+  '下载与安装': 'Installation',
+  '登录账号': 'Sign in',
+  '正版账号或 LittleSkin。': 'An official or LittleSkin account. ',
+  '登录与进服': 'Sign in and join',
+  '申请白名单': 'Get whitelisted',
+  '把游戏角色名发到 ': 'Email your character name to ',
   # ── XHTI Fetch ──
   'XHTI Fetch 星晖下载 — 把链接交给它': 'XHTI Fetch — Just hand it the link',
   'XHTI Fetch（星晖下载）是星晖科创 XHTI Tools 系列的第一个工具：粘贴链接就能下载视频、图集和文件，多个下载内核自动挑选、失败自动换。免费，支持 Windows、macOS 和 Linux。': 'XHTI Fetch is the first of the XHTI Tools: paste a link to download videos, galleries and files. It picks the engine and switches if one fails. Free for Windows, macOS and Linux.',
@@ -170,7 +212,7 @@ missing = []
 for page in PAGES:
     s = strip_comments((SITE / page).read_text(encoding='utf-8'))
     # 站内链接指向英文版（canonical / og:url 也一起换）喵～
-    s = re.sub(r'href="/(fetch/|#[a-z]+)?"', lambda m: f'href="/en/{m[1] or ""}"', s)
+    s = re.sub(r'href="/(fetch/|games/|#[a-z]+)?"', lambda m: f'href="/en/{m[1] or ""}"', s)
     # 语言切换链接单独处理，不参与翻译喵～
     s = re.sub(r'(<a [^>]*data-lang[^>]*href=")/en(/[^"]*"[^>]*>)English(</a>)',
                lambda m: m[1] + m[2].replace('hreflang="en" lang="en"', 'hreflang="zh-CN" lang="zh-CN"') + '@@ZH@@' + m[3], s)
