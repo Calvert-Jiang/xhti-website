@@ -17,6 +17,8 @@
 | www | CNAME | www.xhti.com.cn.eo.dnse0.com. | | 官网（EdgeOne 加速） |
 | _dnsauth.www | TXT | 202611271325163h6ue4seeplelus1jn7m6jq03qtwnyuvbua99do6sho0vtc9x2 | | EdgeOne 证书验证 |
 | dl | CNAME | dl.xhti.com.cn.eo.dnse0.com. | | XHTI Fetch 下载（EdgeOne 加速，源站 xhti-dl Worker，2026-12-05 加） |
+| wiki | CNAME | wiki.xhti.com.cn.eo.dnse0.com. | | MC Wiki（EdgeOne 加速，源站 xhti-wiki.pages.dev，2026-12-14 加） |
+| _dnsauth.wiki | TXT | 202612131419502pd17h3qujabam5nmvwa075jp03uc0fvak20diuurjvr7n8php | | EdgeOne 证书验证 |
 | _minecraft._tcp.mc | SRV | 0 5 29349 nbc.rainplay.cn. | | MC 服务器（雨云直连，不经 EdgeOne；雨云换端口要同步改，2026-12-13 加） |
 
 TXT 记录值是从截图抄的，对照时以 DNSPod 控制台为准喵～
