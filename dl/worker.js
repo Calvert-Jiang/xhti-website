@@ -5,6 +5,7 @@
 //   /fetch/latest.json、/fetch/latest-<n>.json  最新版本号和文件列表（跟着 GitHub 最新 Release 走）
 //   /fetch/latest/<kind>                  跳到最新版的某个文件（kind 见 KINDS）
 //   /fetch/<tag>/<文件名>                 真正的下载（支持断点续传，内容不变所以可以长期缓存）
+//   /mc/<文件名>                          MC 服务器的整合包 / 懒人包（R2 桶 xhti-mc）
 //   其他路径                              跳回官网的 XHTI Fetch 页面
 
 const REPO = 'Calvert-Jiang/xhti-fetch';
@@ -43,9 +44,50 @@ async function fileSize(tag, name) {
 
 export default { fetch: handle };
 
-async function handle(request) {
+// /mc/<文件名>：Minecraft 服务器的整合包和懒人包，放在 R2 桶 xhti-mc 里喵～
+// EdgeOne 缓存很久，更新时要换新文件名喵～
+const MC_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(mrpack|zip)$/;
+
+async function mcFile(request, env, parts) {
+  const notFound = () => new Response('Not Found', { status: 404, headers: { 'cache-control': 'no-store' } });
+  if (parts.length !== 1 || !MC_RE.test(parts[0])) return notFound();
+  const [name] = parts;
+  const meta = await env.MC.head(name);
+  if (!meta) return notFound();
+
+  const out = new Headers({
+    'content-type': 'application/octet-stream',
+    'content-disposition': `attachment; filename="${name}"`,
+    'accept-ranges': 'bytes',
+    'cache-control': 'public, max-age=3600',
+    etag: meta.httpEtag,
+    'last-modified': meta.uploaded.toUTCString(),
+    'x-content-type-options': 'nosniff',
+  });
+
+  // 断点续传：只支持单段 Range，其他写法按整个文件返回喵～
+  let status = 200, offset = 0, length = meta.size;
+  const m = (request.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (m && (m[1] || m[2])) {
+    const start = m[1] ? Number(m[1]) : Math.max(meta.size - Number(m[2]), 0);
+    const end = m[1] && m[2] ? Math.min(Number(m[2]), meta.size - 1) : meta.size - 1;
+    if (start >= meta.size || start > end) {
+      return new Response(null, { status: 416, headers: { 'content-range': `bytes */${meta.size}`, 'cache-control': 'no-store' } });
+    }
+    status = 206; offset = start; length = end - start + 1;
+    out.set('content-range', `bytes ${start}-${end}/${meta.size}`);
+  }
+  out.set('content-length', String(length));
+
+  if (request.method === 'HEAD') return new Response(null, { status, headers: out });
+  const obj = await env.MC.get(name, { range: { offset, length } });
+  return obj ? new Response(obj.body, { status, headers: out }) : notFound();
+}
+
+async function handle(request, env) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method Not Allowed', { status: 405 });
   const segs = new URL(request.url).pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if (segs[0] === 'mc') return mcFile(request, env, segs.slice(1));
   if (segs[0] !== 'fetch') return Response.redirect('https://www.xhti.com.cn/fetch/', 302);
   const parts = segs.slice(1);
 

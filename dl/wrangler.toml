@@ -3,3 +3,8 @@ name = "xhti-dl"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# MC 整合包下载（/mc/ 路径）用的 R2 桶喵～
+[[r2_buckets]]
+binding = "MC"
+bucket_name = "xhti-mc"
