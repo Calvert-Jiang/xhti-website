@@ -1,5 +1,6 @@
 # xhti.com.cn DNS 记录基准（2026-12-15 核对，DNSPod 共 17 条）
 
+> 2026-12-15：EdgeOne 已切到 NS 接入模式，并已按本表建好 11 条记录（6 条加速 CNAME + 2 MX + SPF + QQ 验证 CNAME + SRV），但域名注册商处的 NS 还没改，线上解析仍在 DNSPod。EdgeOne 要求的 NS：ns1.qeodns.com、ns2.qeodns.com。
 > 2026-11-29 试过切 EdgeOne NS 接入，因根域名加速会影响邮箱，已放弃并切回 DNSPod 托管接入；DNS 仍以 DNSPod 为准喵～
 
 切换 NS 前，EdgeOne 里必须有和下面一模一样的记录喵～
