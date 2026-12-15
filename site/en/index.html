@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F6F3">
 <title>Xinghui XHTI — Follow the starlight, build what lasts</title>
-<meta name="description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
+<meta name="description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
 <link rel="canonical" href="https://www.xhti.com.cn/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/">
 <link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xinghui XHTI">
 <meta property="og:title" content="Xinghui XHTI — Follow the starlight, build what lasts">
-<meta property="og:description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of Xenon (an internal virtual bank), the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
+<meta property="og:description" content="Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.">
 <meta property="og:url" content="https://www.xhti.com.cn/en/">
 <meta property="og:image" content="https://www.xhti.com.cn/og.png">
 <meta property="og:image:width" content="1200">
@@ -101,25 +101,21 @@
   .app-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--line); }
   .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2DED5; }
   .app-bar span { margin-left: 10px; font: 500 .75rem/1 var(--mono); color: var(--mute); }
-  .app-body { display: grid; grid-template-columns: 150px 1fr; min-height: 380px; }
-  .side { border-right: 1px solid var(--line); padding: 14px 10px; display: grid; align-content: start; gap: 2px; font-size: .8125rem; color: var(--mute); }
-  .side div { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; }
-  .side div svg { width: 15px; height: 15px; }
-  .side div.on { background: var(--paper); color: var(--ink); font-weight: 500; }
-  .main { padding: 22px 24px; }
-  .main .label { font-size: .8125rem; color: var(--mute); }
-  .balance { font: 700 2.25rem/1.2 var(--sans); letter-spacing: -.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-  .balance small { font-size: 1rem; font-weight: 500; color: var(--mute); margin-left: 6px; }
-  .quick { display: flex; gap: 8px; margin: 16px 0 20px; }
-  .quick span { padding: 6px 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500; background: var(--paper); }
-  .quick span:first-child { background: var(--navy); color: var(--white); }
+  .app-body { padding: 22px 24px 26px; min-height: 380px; }
+  .paste { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px; border-radius: 12px; background: var(--paper); font: 500 .75rem/1 var(--mono); color: var(--mute); }
+  .paste svg { width: 16px; height: 16px; flex: none; }
+  .paste span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .paste b { flex: none; padding: 8px 16px; border-radius: 8px; background: var(--navy); color: var(--white); font: 500 .8125rem/1 var(--sans); }
+  .app-body .rows { margin-top: 18px; }
   .rows { display: grid; }
-  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); font-size: .875rem; }
   .row .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; color: var(--mute); }
   .row .ic svg { width: 15px; height: 15px; }
   .row small { display: block; color: var(--mute); font-size: .75rem; }
   .row .amt { font-variant-numeric: tabular-nums; font-weight: 500; }
   .row .amt.in { color: var(--green); }
+  .bar { display: block; height: 4px; border-radius: 4px; background: var(--paper); margin-top: 8px; overflow: hidden; }
+  .bar u { display: block; height: 100%; width: 38%; border-radius: 4px; background: var(--gold); text-decoration: none; transition: width .15s linear; }
   .app.play .row { animation: row-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 120ms + 300ms); }
   @keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
   .toast { position: absolute; right: 16px; top: 54px; width: 250px; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 16px 32px -12px rgba(0,0,0,.18); font-size: .8125rem;
@@ -147,9 +143,9 @@
   .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
 
   
-  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; max-width: 840px; margin-inline: auto; }
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; max-width: 1040px; margin-inline: auto; }
   .prod { display: flex; flex-direction: column; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease-out); }
-  .prod .shot { height: 200px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .prod .shot { height: 180px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
   .prod .txt { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
   .prod .tag { align-self: flex-start; font-size: .75rem; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--paper); color: var(--mute); }
   .prod .tag.live { background: #E6F2EB; color: var(--green); }
@@ -219,8 +215,6 @@
     .fcols > :first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
-    .app-body { grid-template-columns: 1fr; }
-    .side { display: none; }
     .toast { right: 10px; left: 10px; width: auto; top: auto; bottom: 12px; transform-origin: bottom center; transform: translateY(8px) scale(.97); }  
   }
   @media (min-width: 901px) { .sheet { display: none; } }
@@ -242,14 +236,14 @@
     <div class="wrap">
       <a class="logo" href="#top" aria-label="XHTI home"><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"></a>
       <nav class="links" aria-label="Main"><a href="#products">Products</a><a href="#beliefs">About</a></nav>
-      <div class="nav-cta"><a class="lang" data-lang href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn line" href="#contact">Contact</a><a class="btn dark" href="https://xenon.xhti.com.cn">Sign in to Xenon</a></div>
+      <div class="nav-cta"><a class="lang" data-lang href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn line" href="#contact">Contact</a><a class="btn dark" href="/en/fetch/">Get XHTI Fetch</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
     <a href="#products">Products</a><a href="#beliefs">About</a><a href="#contact">Contact</a>
     <a data-lang href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
-    <a class="btn dark big" href="https://xenon.xhti.com.cn">Sign in to Xenon</a>
+    <a class="btn dark big" href="/en/fetch/">Get XHTI Fetch</a>
   </div>
 
   <main id="top">
@@ -259,42 +253,27 @@
         <h1 class="serif enter" style="--i:1">Follow the starlight.<br>Build what lasts.</h1>
         <p class="lead enter" style="--i:2">Founded in 2024, Xinghui is a studio for technology and innovation. We like a quiet pace, and take our time polishing the software and films we make.</p>
         <div class="actions enter" style="--i:3">
-          <a class="btn dark big" href="https://xenon.xhti.com.cn">Open Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-          <a class="btn line big" href="#products">See our products</a>
+          <a class="btn dark big" href="/en/fetch/">Get XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+          <a class="btn line big" href="/en/games/">Join the Minecraft server</a>
         </div>
-        <p class="note enter" style="--i:4">Xenon is for Xinghui members. Accounts are opened by an admin.</p>
       </div>
 
-      <figure class="app enter" style="--i:2" id="app" aria-label="Xenon interface preview">
-        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>xenon.xhti.com.cn</span></div>
+      <figure class="app enter" style="--i:2" id="app" aria-label="XHTI Fetch interface preview">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>XHTI Fetch</span></div>
         <div class="app-body" aria-hidden="true">
-          <div class="side">
-            <div class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 7L8 2.5 13.5 7v6.5h-11z"/></svg>Home</div>
-            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Cards</div>
-            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Activity</div>
-            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h10l-3-3M13 10H3l3 3"/></svg>Transfer</div>
-            <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M5.5 8h5"/></svg>Redeem</div>
-          </div>
-          <div class="main">
-            <div class="label">Star Coin balance</div>
-            <div class="balance"><span id="bal">12,860</span><small>coins</small></div>
-            <div class="label">Main card · 4325 •••• 0031</div>
-            <div class="quick"><span>Transfer</span><span>Redeem</span><span>Card details</span></div>
-            <div class="rows">
-              <div class="row" style="--i:0"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg></div><div>November salary<small>Today 09:30 · Payroll</small></div><div class="amt in">+1,000</div></div>
-              <div class="row" style="--i:1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h10l-3-3M13 10H3l3 3"/></svg></div>To Lin<div class="amt">−120</div></div>
-              <div class="row" style="--i:2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M5.5 8h5"/></svg></div><div>Limited offer<small>Yesterday · In review</small></div><div class="amt">−500</div></div>
-              <div class="row" style="--i:3"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></div><div>Event reward<small>Nov 26</small></div><div class="amt in">+200</div></div>
-            </div>
+          <div class="paste"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1"/></svg><span>https://dl.xhti.com.cn/mc/XHTI-LazyPack-1.21.1.zip</span><b>Download</b></div>
+          <div class="rows">
+            <div class="row" style="--i:0"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></div><div>XHTI-1.21.1.mrpack<small>17 MB · Done</small></div><div class="amt in">100%</div></div>
+            <div class="row" style="--i:1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M4.5 8l3.5 3.5L11.5 8M3.5 13.5h9"/></svg></div><div>XHTI-LazyPack-1.21.1.zip<small id="st">29 MB · Downloading</small><i class="bar"><u id="fill"></u></i></div><div class="amt" id="pct">38%</div></div>
+            <div class="row" style="--i:2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></div><div>XHTI-LazyPack-PCL-1.21.1-t1.zip<small>19.8 MB · Queued</small></div><div class="amt">Waiting</div></div>
           </div>
         </div>
-        <div class="toast" id="toast" aria-hidden="true"><img src="/assets/icon_gold.svg" alt=""><div><b>Xenon</b><span>November salary: +1,000 Star Coins</span></div></div>
+        <div class="toast" id="toast" aria-hidden="true"><img src="/assets/icon_gold.svg" alt=""><div><b>XHTI Fetch</b><span>XHTI-LazyPack-1.21.1.zip finished</span></div></div>
       </figure>
     </section>
 
     <div class="wrap chips reveal">
       <div class="cap">From Xinghui</div>
-      <a class="chip" href="https://xenon.xhti.com.cn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M2 7h12"/></svg>Xenon <small>Live</small></a>
       <a class="chip" href="/en/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch is out</small></a>
       <a class="chip" href="/en/games/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>Server open</small></a>
       <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>Xinghui Video <small>Coming soon</small></a>
@@ -308,11 +287,7 @@
           <p class="reveal" style="--i:2">Not many things. Each one made to hold up over time.</p>
         </div>
         <div class="products">
-          <a class="prod reveal" href="https://xenon.xhti.com.cn" style="--i:0">
-            <div class="shot"><img class="mini-card" src="/assets/card-infinite-teal.webp" alt="Xenon Infinite teal card" width="1134" height="715" loading="lazy" decoding="async"></div>
-            <div class="txt"><span class="tag live">Live · Members only</span><h3>Xenon</h3><p>Xinghui’s virtual bank: Star Coin accounts, virtual cards, transfers and limited offers in one place. Accounts are opened by an admin.</p><span class="more">Go to Xenon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-          </a>
-          <a class="prod reveal" href="/en/fetch/" style="--i:1">
+          <a class="prod reveal" href="/en/fetch/" style="--i:0">
             <div class="shot"><div class="tools" id="tools" aria-hidden="true">
               <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -323,11 +298,11 @@
             </div></div>
             <div class="txt"><span class="tag live">First tool released</span><h3>XHTI Tools</h3><p>Our series of tools. First up is XHTI Fetch: paste a link and download, with the engine picked for you.</p><span class="more">Meet XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
-          <a class="prod reveal" href="/en/games/" style="--i:2">
+          <a class="prod reveal" href="/en/games/" style="--i:1">
             <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>Open</em></div></div>
             <div class="txt"><span class="tag live">Open</span><h3>XHTI Games</h3><p>Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.</p><span class="more">Get the modpack<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
           </a>
-          <div class="prod reveal" style="--i:3">
+          <div class="prod reveal" style="--i:2">
             <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
             <div class="txt"><span class="tag">Coming soon</span><h3>Xinghui Video</h3><p>Coming to Bilibili: science explainers, Minecraft and seamless edits, for the curious.</p><span class="more">See you on Bilibili</span></div>
           </div>
@@ -366,8 +341,8 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
-        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="/en/games/">XHTI Games</a><a href="#products">Xinghui Video</a></div>
-        <div><h4>More</h4><a href="#beliefs">About us</a><p>Bilibili (coming soon)</p></div>
+        <div><h4>Products</h4><a href="/en/fetch/">XHTI Fetch</a><a href="/en/games/">XHTI Games</a><a href="#products">Xinghui Video</a></div>
+        <div><h4>More</h4><a href="#beliefs">About us</a><a href="https://xenon.xhti.com.cn">Members · Xenon</a><p>Bilibili (coming soon)</p></div>
         <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
       <div class="legal"><span>© 2024–2026 Xinghui XHTI</span><span>xhti.com.cn</span></div>
@@ -405,27 +380,31 @@
 
  
   const app = document.getElementById('app');
-  const bal = document.getElementById('bal');
+  const pct = document.getElementById('pct');
+  const fill = document.getElementById('fill');
+  const st = document.getElementById('st');
   const toast = document.getElementById('toast');
-  const fmt = (n) => n.toLocaleString('en-US');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const setP = (n) => { pct.textContent = n + '%'; fill.style.width = n + '%'; };
   const countTo = (from, to, ms) => new Promise((done) => {
     const t0 = performance.now();
     const step = (now) => {
       const p = Math.min((now - t0) / ms, 1);
-      bal.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      setP(Math.round(from + (to - from) * p));
       p < 1 ? requestAnimationFrame(step) : done();
     };
     requestAnimationFrame(step);
   });
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  if (reduce) { app.classList.add('play'); }
+  const finish = () => { setP(100); st.textContent = '29 MB · Done'; pct.classList.add('in'); };
+  if (reduce) { app.classList.add('play'); finish(); }
   else {
-    bal.textContent = fmt(11860);
+    setP(38);
     app.classList.add('play');
     (async () => {
       await wait(1100);
+      await countTo(38, 100, 2200);
+      finish();
       toast.classList.add('show');
-      await countTo(11860, 12860, 900);
       await wait(3200);
       toast.classList.remove('show');
     })();
