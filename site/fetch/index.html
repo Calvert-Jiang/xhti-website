@@ -204,18 +204,24 @@
     .nav, .sheet { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
 </style>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="logo" href="/" aria-label="星晖科创 首页"><img src="/assets/logo_plain.svg" alt="星晖科创"></a>
-      <nav class="links" aria-label="主导航"><a href="/">首页</a><a href="#features">功能</a><a href="#download">下载</a></nav>
+      <nav class="links" aria-label="主导航"><a href="/">首页</a><div class="has-menu"><a class="menu-trigger" href="/products/" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu">产品<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a><div class="mega" id="pmenu"><div class="mega-in">
+        <a class="mi" href="/fetch/"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>XHTI Fetch</b><small>星晖下载，粘贴链接就能下</small></span></a>
+        <a class="mi" href="/games/"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg></span><span><b>XHTI Games</b><small>Minecraft 服务器，已开放</small></span></a>
+        <a class="mi" href="/products/#video"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg></span><span><b>星晖视频</b><small>即将在 B 站更新</small></span></a>
+        <a class="mall" href="/products/">全部产品<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div></div></div><a href="#features">功能</a><a href="#download">下载</a></nav>
       <div class="nav-cta"><a class="lang" data-lang href="/en/fetch/" hreflang="en" lang="en">English</a><a class="btn dark" href="#download">下载 XHTI Fetch</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
-    <a href="/">首页</a><a href="#features">功能</a><a href="#download">下载</a>
+    <a href="/">首页</a><a href="/products/">产品</a><a class="sub" href="/fetch/">XHTI Fetch</a><a class="sub" href="/games/">XHTI Games</a><a class="sub" href="/products/#video">星晖视频</a><a href="#features">功能</a><a href="#download">下载</a>
     <a data-lang href="/en/fetch/" hreflang="en" lang="en">English</a>
     <a class="btn dark big" href="#download">下载 XHTI Fetch</a>
   </div>
@@ -318,8 +324,8 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="星晖科创"><p>循星光而行，做长久的事。</p></div>
-        <div><h4>产品</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/fetch/">XHTI Fetch</a><a href="/games/">XHTI Games</a><a href="/#products">星晖视频</a></div>
-        <div><h4>了解</h4><a href="/#beliefs">关于星晖</a><a href="https://github.com/Calvert-Jiang/xhti-fetch" target="_blank" rel="noopener">XHTI Fetch 源码</a></div>
+        <div><h4>产品</h4><a href="/fetch/">XHTI Fetch</a><a href="/games/">XHTI Games</a><a href="/products/#video">星晖视频</a></div>
+        <div><h4>了解</h4><a href="/#about">关于星晖</a><a href="https://xenon.xhti.com.cn">成员入口 · Xenon</a><a href="https://github.com/Calvert-Jiang/xhti-fetch" target="_blank" rel="noopener">XHTI Fetch 源码</a></div>
         <div><h4>联系</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
       <div class="legal"><span>© 2024–2026 星晖科创 XHTI</span><span>xhti.com.cn</span></div>
@@ -451,5 +457,6 @@
   }).observe($('#relay'));
 })();
 </script>
+<script src="/nav.js" defer></script>
 </body>
 </html>

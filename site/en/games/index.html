@@ -165,18 +165,24 @@
     .nav, .sheet { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
 </style>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="logo" href="/en/" aria-label="XHTI home"><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"></a>
-      <nav class="links" aria-label="Main"><a href="/en/">Home</a><a href="#download">Download</a><a href="#join">Join</a><a href="https://wiki.xhti.com.cn">Wiki</a></nav>
+      <nav class="links" aria-label="Main"><a href="/en/">Home</a><div class="has-menu"><a class="menu-trigger" href="/en/products/" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu">Products<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a><div class="mega" id="pmenu"><div class="mega-in">
+        <a class="mi" href="/en/fetch/"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>XHTI Fetch</b><small>XHTI Fetch: paste a link and download</small></span></a>
+        <a class="mi" href="/en/games/"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg></span><span><b>XHTI Games</b><small>Minecraft server, now open</small></span></a>
+        <a class="mi" href="/en/products/#video"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg></span><span><b>Xinghui Video</b><small>Coming soon on Bilibili</small></span></a>
+        <a class="mall" href="/en/products/">All products<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div></div></div><a href="#download">Download</a><a href="#join">Join</a><a href="https://wiki.xhti.com.cn">Wiki</a></nav>
       <div class="nav-cta"><a class="lang" data-lang href="/games/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn dark" href="#download">Get the modpack</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
-    <a href="/en/">Home</a><a href="#download">Download</a><a href="#join">Join</a><a href="https://wiki.xhti.com.cn">Wiki</a>
+    <a href="/en/">Home</a><a href="/en/products/">Products</a><a class="sub" href="/en/fetch/">XHTI Fetch</a><a class="sub" href="/en/games/">XHTI Games</a><a class="sub" href="/en/products/#video">Xinghui Video</a><a href="#download">Download</a><a href="#join">Join</a><a href="https://wiki.xhti.com.cn">Wiki</a>
     <a data-lang href="/games/" hreflang="zh-CN" lang="zh-CN">中文</a>
     <a class="btn dark big" href="#download">Get the modpack</a>
   </div>
@@ -260,8 +266,8 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
-        <div><h4>Products</h4><a href="https://xenon.xhti.com.cn">Xenon</a><a href="/en/fetch/">XHTI Fetch</a><a href="/en/games/">XHTI Games</a><a href="/en/#products">Xinghui Video</a></div>
-        <div><h4>More</h4><a href="/en/#beliefs">About us</a><a href="https://wiki.xhti.com.cn">Minecraft Wiki</a></div>
+        <div><h4>Products</h4><a href="/en/fetch/">XHTI Fetch</a><a href="/en/games/">XHTI Games</a><a href="/en/products/#video">Xinghui Video</a></div>
+        <div><h4>More</h4><a href="/en/#about">About us</a><a href="https://xenon.xhti.com.cn">Members · Xenon</a><a href="https://wiki.xhti.com.cn">Minecraft Wiki</a></div>
         <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
       <div class="legal"><span>© 2024–2026 Xinghui XHTI</span><span>xhti.com.cn</span></div>
@@ -303,5 +309,6 @@
   }).catch(() => {}));
 })();
 </script>
+<script src="/nav.js" defer></script>
 </body>
 </html>

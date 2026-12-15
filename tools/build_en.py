@@ -4,7 +4,7 @@
 import pathlib, re, sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
-PAGES = ['index.html', 'fetch/index.html', 'games/index.html', '404.html']
+PAGES = ['index.html', 'fetch/index.html', 'games/index.html', 'products/index.html', '404.html']
 
 # 中文 → 英文。按长度从长到短替换；英文里的撇号用 ’，不然会截断 JS 字符串喵～
 T = {
@@ -27,6 +27,15 @@ T = {
   '首页': 'Home',
   '星晖视频': 'Xinghui Video',
   # ── 首页 ──
+  '全部产品': 'All products',
+  '星晖下载，粘贴链接就能下': 'XHTI Fetch: paste a link and download',
+  'Minecraft 服务器，已开放': 'Minecraft server, now open',
+  '即将在 B 站更新': 'Coming soon on Bilibili',
+  '星空': 'Night sky',
+  '星晖科创创立于 2024 年，是一间专注科技与创新的工作室。我们偏爱安静的节奏，以耐心打磨手边的数字作品与影像。': 'Xinghui Technology Innovation was founded in 2024, a studio focused on technology and innovation. We prefer a quiet pace and take our time with the digital work and films in front of us.',
+  '产品 — 星晖科创 XHTI': 'Products — Xinghui XHTI',
+  '星晖科创 XHTI 的产品：工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）、XHTI Games（Minecraft 服务器）与即将推出的星晖视频。': 'Products from Xinghui XHTI: the XHTI Tools series (starting with XHTI Fetch), XHTI Games (a Minecraft server) and the upcoming Xinghui Video.',
+  '看 Wiki': 'Read the Wiki',
   '下载 XHTI Fetch': 'Get XHTI Fetch',
   '加入 Minecraft 服务器': 'Join the Minecraft server',
   '29 MB · 下载中': '29 MB · Downloading',
@@ -220,7 +229,7 @@ missing = []
 for page in PAGES:
     s = strip_comments((SITE / page).read_text(encoding='utf-8'))
     # 站内链接指向英文版（canonical / og:url 也一起换）喵～
-    s = re.sub(r'href="/(fetch/|games/|#[a-z]+)?"', lambda m: f'href="/en/{m[1] or ""}"', s)
+    s = re.sub(r'href="/(fetch/|games/|products/(?:#[a-z]+)?|#[a-z]+)?"', lambda m: f'href="/en/{m[1] or ""}"', s)
     # 语言切换链接单独处理，不参与翻译喵～
     s = re.sub(r'(<a [^>]*data-lang[^>]*href=")/en(/[^"]*"[^>]*>)English(</a>)',
                lambda m: m[1] + m[2].replace('hreflang="en" lang="en"', 'hreflang="zh-CN" lang="zh-CN"') + '@@ZH@@' + m[3], s)
@@ -233,7 +242,7 @@ for page in PAGES:
     s = re.sub(r'--serif: [^;]+;', '--serif: "New York", ui-serif, Georgia, serif;', s)
     s = s.replace('@@ZH@@', '中文')
     if page == 'index.html':   # 英文标题更长，字号收一点喵～
-        s = s.replace('</style>', '  .hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }\n</style>')
+        s = s.replace('</style>', '  .sky h1 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); letter-spacing: 0; }\n</style>')
     out = SITE / 'en' / page
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s, encoding='utf-8')

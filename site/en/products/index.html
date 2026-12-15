@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F3">
+<title>Products — Xinghui XHTI</title>
+<meta name="description" content="Products from Xinghui XHTI: the XHTI Tools series (starting with XHTI Fetch), XHTI Games (a Minecraft server) and the upcoming Xinghui Video.">
+<link rel="canonical" href="https://www.xhti.com.cn/en/products/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.xhti.com.cn/products/">
+<link rel="alternate" hreflang="en" href="https://www.xhti.com.cn/en/products/">
+<link rel="alternate" hreflang="x-default" href="https://www.xhti.com.cn/products/">
+<link rel="icon" href="/assets/icon_gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xinghui XHTI">
+<meta property="og:title" content="Products — Xinghui XHTI">
+<meta property="og:description" content="Products from Xinghui XHTI: the XHTI Tools series (starting with XHTI Fetch), XHTI Games (a Minecraft server) and the upcoming Xinghui Video.">
+<meta property="og:url" content="https://www.xhti.com.cn/en/products/">
+<meta property="og:image" content="https://www.xhti.com.cn/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  
+  :root {
+    --paper: #F7F6F3;
+    --paper-2: #EFEDE7;
+    --white: #FFFFFF;
+    --ink: #17181C;
+    --mute: #66655F;        
+    --line: #E3E0D8;
+    --navy: #16203A;
+    --navy-2: #22305A;
+    --gold: #D9B77E;
+    --gold-text: #8A5A12;   
+    --green: #2E7D57;
+    --ring: #2F6FEB;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "New York", ui-serif, Georgia, serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, svg { display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 10px; }
+  .serif { font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+
+  
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(247,246,243,.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 transparent; transition: box-shadow .3s; }
+  .nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 72px; gap: 28px; }
+  .nav .logo img { height: 52px; width: auto; }  
+  .links { display: flex; gap: 26px; flex: 1; font-size: .9375rem; color: var(--mute); }
+  .links a { padding: 6px 0; transition: color .2s; }
+  .nav-cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .nav-cta .lang { font-size: .875rem; color: var(--mute); padding: 6px 10px; }
+  @media (hover: hover) { .nav-cta .lang:hover { color: var(--ink); } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: .9375rem; font-weight: 500; transition: transform .16s var(--ease-out), background .2s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.dark { background: var(--navy); color: var(--white); }
+  .btn.line { box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  .btn.big { height: 48px; padding: 0 22px; font-size: 1rem; }
+  .btn svg { width: 16px; height: 16px; }
+  .menu-btn { display: none; width: 44px; height: 44px; margin-left: auto; margin-right: -10px; place-items: center; border-radius: 10px; }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease-out); }
+  .menu-btn span + span { margin-top: 5px; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .sheet { position: fixed; inset: 72px 0 auto 0; z-index: 19; background: rgba(247,246,243,.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 8px 24px 24px; box-shadow: 0 1px 0 var(--line), 0 20px 40px rgba(0,0,0,.06);
+    opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s; }
+  .sheet.open { opacity: 1; transform: none; visibility: visible; transition: opacity .25s var(--ease-out), transform .3s var(--ease-out), visibility 0s; }
+  .sheet a:not(.btn) { display: flex; align-items: center; min-height: 52px; font-size: 1.125rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .sheet .btn { width: 100%; margin-top: 16px; }
+  @media (hover: hover) {
+    .links a:hover { color: var(--ink); }
+    .btn.dark:hover { background: var(--navy-2); }
+    .btn.line:hover { box-shadow: inset 0 0 0 1px #CDC9BF; }
+  }
+
+  
+  .section { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .section.tint { background: var(--paper-2); border-top: 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto; }
+  .glyph { width: 52px; height: 52px; margin: 0 auto 18px; color: var(--ink); }
+  .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-out) .1s; }
+  .glyph.in path, .glyph.in rect, .glyph.in circle, .glyph.in line, .glyph.in polyline { stroke-dashoffset: 0; }
+  .head h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; }
+  .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
+
+  .tools { display: grid; grid-template-columns: repeat(3, 46px); gap: 8px; }
+  .tools span { width: 46px; height: 46px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; color: var(--mute); transition: background .4s, color .4s; }
+  .tools span svg { width: 20px; height: 20px; }
+  .tools span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
+  
+  .server { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-content: center; justify-items: center; gap: 8px; }
+  .server b { font: 500 .875rem/1 var(--mono); color: var(--white); }
+  .server em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: .75rem; color: var(--gold); }
+  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5CC98F; }
+  .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
+  .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
+  .video i svg { width: 14px; height: 14px; margin-left: 2px; }
+  .video em { position: absolute; left: 10px; top: 8px; font: 500 .625rem/1 var(--mono); font-style: normal; color: var(--gold); letter-spacing: .06em; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: .875rem; color: var(--mute); }
+  .fcols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+  .fcols img { height: 52px; width: auto; margin-bottom: 10px; }
+  .fcols h4 { color: var(--ink); font-size: .875rem; font-weight: 600; margin-bottom: 10px; }
+  .fcols a, .fcols p { display: block; padding: 3px 0; }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 36px; font-size: .8125rem; }
+  @media (hover: hover) { .fcols a:hover { color: var(--ink); } }
+
+  
+  .enter { animation: enter .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.in { opacity: 1; transform: none; }
+
+
+  
+  .phero { padding-block: clamp(56px, 8vw, 104px) clamp(24px, 4vw, 48px); }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center; padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .feature:nth-of-type(even) .fshot { order: 2; }
+  .fshot { aspect-ratio: 5 / 4; border-radius: 28px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; overflow: hidden; }
+  .fshot .tools { transform: scale(1.6); }
+  .fshot .server, .fshot .video { transform: scale(1.45); }
+  .ftxt .tag { display: inline-block; font-size: .75rem; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--paper-2); color: var(--mute); }
+  .ftxt .tag.live { background: #E6F2EB; color: var(--green); }
+  .ftxt h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 14px 0 12px; }
+  .ftxt p { color: var(--mute); font-size: 1.0625rem; max-width: 26em; text-wrap: pretty; }
+  .ftxt .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  @media (max-width: 900px) {
+    .links, .nav-cta { display: none; }
+    .menu-btn { display: grid; }
+    .feature { grid-template-columns: 1fr; }
+    .feature:nth-of-type(even) .fshot { order: 0; }
+    .fcols { grid-template-columns: 1fr 1fr; }
+    .fcols > :first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 901px) { .sheet { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .enter { animation: fade .3s ease both; }
+    @keyframes fade { from { opacity: 0; } }
+    .reveal, .sheet { transform: none; }
+    .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dashoffset: 0; transition: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .nav, .sheet { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="/en/" aria-label="XHTI home"><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"></a>
+      <nav class="links" aria-label="Main"><a href="/en/">Home</a><div class="has-menu"><a class="menu-trigger" href="/en/products/" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu">Products<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a><div class="mega" id="pmenu"><div class="mega-in">
+        <a class="mi" href="/en/fetch/"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>XHTI Fetch</b><small>XHTI Fetch: paste a link and download</small></span></a>
+        <a class="mi" href="/en/games/"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg></span><span><b>XHTI Games</b><small>Minecraft server, now open</small></span></a>
+        <a class="mi" href="/en/products/#video"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg></span><span><b>Xinghui Video</b><small>Coming soon on Bilibili</small></span></a>
+        <a class="mall" href="/en/products/">All products<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div></div></div><a href="/en/#about">About</a></nav>
+      <div class="nav-cta"><a class="lang" data-lang href="/products/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="btn line" href="#contact">Contact</a></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <a href="/en/">Home</a><a href="/en/products/">Products</a><a class="sub" href="/en/fetch/">XHTI Fetch</a><a class="sub" href="/en/games/">XHTI Games</a><a class="sub" href="/en/products/#video">Xinghui Video</a><a href="/en/#about">About</a><a href="#contact">Contact</a>
+    <a data-lang href="/products/" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </div>
+
+  <main>
+    <section class="wrap phero">
+      <div class="head">
+        <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M26 7 L46 42 H6 Z"/><path pathLength="1" d="M26 18 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/><line pathLength="1" x1="12" y1="47" x2="40" y2="47"/></svg>
+        <h1 class="serif reveal" style="--i:1;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.2">Work and ideas</h1>
+        <p class="reveal" style="--i:2">Not many things. Each one made to hold up over time.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="feature reveal" id="fetch">
+        <div class="fshot"><div class="tools" aria-hidden="true">
+              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M20 19H3"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></span>
+            </div></div>
+        <div class="ftxt"><span class="tag live">First tool released</span><h2 class="serif">XHTI Tools</h2><p>Our series of tools. First up is XHTI Fetch: paste a link and download, with the engine picked for you.</p>
+          <div class="actions"><a class="btn dark big" href="/en/fetch/">Meet XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div></div>
+      </section>
+      <section class="feature reveal" id="games">
+        <div class="fshot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>Open</em></div></div>
+        <div class="ftxt"><span class="tag live">Open</span><h2 class="serif">XHTI Games</h2><p>Xinghui’s corner for games. First up is a Minecraft Java Edition server at mc.xhti.com.cn.</p>
+          <div class="actions"><a class="btn dark big" href="/en/games/">Get the modpack<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn line big" href="https://wiki.xhti.com.cn">Read the Wiki</a></div></div>
+      </section>
+      <section class="feature reveal" id="video">
+        <div class="fshot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
+        <div class="ftxt"><span class="tag">Coming soon</span><h2 class="serif">Xinghui Video</h2><p>Coming to Bilibili: science explainers, Minecraft and seamless edits, for the curious.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="fcols">
+        <div><img src="/assets/logo_plain.svg" alt="Xinghui XHTI"><p>Follow the starlight. Build what lasts.</p></div>
+        <div><h4>Products</h4><a href="/en/fetch/">XHTI Fetch</a><a href="/en/games/">XHTI Games</a><a href="/en/products/#video">Xinghui Video</a></div>
+        <div><h4>More</h4><a href="/en/#about">About us</a><a href="https://xenon.xhti.com.cn">Members · Xenon</a><p>Bilibili (coming soon)</p></div>
+        <div><h4>Contact</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
+      </div>
+      <div class="legal"><span>© 2024–2026 Xinghui XHTI</span><span>xhti.com.cn</span></div>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+  const setMenu = (open) => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    sheet.classList.toggle('open', open);
+    sheet.setAttribute('aria-hidden', !open);
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+})();
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

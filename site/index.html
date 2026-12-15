@@ -26,7 +26,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"星晖科创 XHTI","alternateName":"Xinghui Technology Innovation","url":"https://www.xhti.com.cn/","logo":"https://www.xhti.com.cn/apple-touch-icon.png","foundingDate":"2024","email":"support@xhti.com.cn"}
 </script>
 <style>
-  /* 星晖科创官网：暖白底 + 宋体标题，首屏展示 XHTI Fetch，每段一个小线条图标，FAQ 收尾喵～ */
+  /* 星晖科创官网：暖白底 + 宋体标题，首页是一幅深色星空，产品单独放在 /products/ 喵～ */
   :root {
     --paper: #F7F6F3;
     --paper-2: #EFEDE7;
@@ -87,98 +87,61 @@
     .btn.line:hover { box-shadow: inset 0 0 0 1px #CDC9BF; }
   }
 
-  /* ---------- 首屏：左边一句话说清楚，右边直接给看 XHTI Fetch 的界面喵～ ---------- */
-  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px); }
-  .since { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--mute); padding: 4px 10px 4px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
-  .since b { font-weight: 600; font-size: .75rem; color: var(--gold-text); background: #F6EEDF; border-radius: 999px; padding: 2px 8px; }
-  .hero h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 1.12; margin: 22px 0 20px; }
-  .hero .lead { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--mute); max-width: 28em; text-wrap: pretty; }
-  .hero .actions { display: grid; gap: 10px; margin-top: 32px; max-width: 360px; }
-  .hero .note { font-size: .8125rem; color: var(--mute); margin-top: 12px; }
 
-  /* Xenon 界面示意：余额数字滚动，流水一条条进来，最后弹出到账通知喵～ */
-  .app { position: relative; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(22,32,58,.25); overflow: hidden; }
-  .app-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--line); }
-  .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2DED5; }
-  .app-bar span { margin-left: 10px; font: 500 .75rem/1 var(--mono); color: var(--mute); }
-  .app-body { padding: 22px 24px 26px; min-height: 380px; }
-  .paste { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px; border-radius: 12px; background: var(--paper); font: 500 .75rem/1 var(--mono); color: var(--mute); }
-  .paste svg { width: 16px; height: 16px; flex: none; }
-  .paste span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .paste b { flex: none; padding: 8px 16px; border-radius: 8px; background: var(--navy); color: var(--white); font: 500 .8125rem/1 var(--sans); }
-  .app-body .rows { margin-top: 18px; }
-  .rows { display: grid; }
-  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); font-size: .875rem; }
-  .row .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; color: var(--mute); }
-  .row .ic svg { width: 15px; height: 15px; }
-  .row small { display: block; color: var(--mute); font-size: .75rem; }
-  .row .amt { font-variant-numeric: tabular-nums; font-weight: 500; }
-  .row .amt.in { color: var(--green); }
-  .bar { display: block; height: 4px; border-radius: 4px; background: var(--paper); margin-top: 8px; overflow: hidden; }
-  .bar u { display: block; height: 100%; width: 38%; border-radius: 4px; background: var(--gold); text-decoration: none; transition: width .15s linear; }
-  .app.play .row { animation: row-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 120ms + 300ms); }
-  @keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
-  .toast { position: absolute; right: 16px; top: 54px; width: 250px; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 16px 32px -12px rgba(0,0,0,.18); font-size: .8125rem;
-    opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: top right; transition: opacity .3s var(--ease-out), transform .4s var(--ease-out); }
-  .toast.show { opacity: 1; transform: none; }
-  .toast img { width: 34px; height: 34px; border-radius: 9px; }
-  .toast b { display: block; font-weight: 600; }
-  .toast span { color: var(--mute); }
+  /* ---------- 首屏：一幅深色星空，星星会呼吸，一组金色星座在几秒内被一笔一笔连起来喵～ ---------- */
+  .sky { position: relative; margin-top: clamp(8px, 2vw, 20px); height: clamp(520px, 82vh, 760px); border-radius: 32px; overflow: hidden; color: var(--paper);
+    background: radial-gradient(120% 90% at 78% 8%, #2A3A6B 0%, rgba(42,58,107,0) 55%), radial-gradient(90% 80% at 10% 100%, #1A2547 0%, rgba(26,37,71,0) 60%), #0E1630; }
+  .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sky .inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(28px, 5vw, 72px); pointer-events: none; }
+  .since { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; padding: 4px 12px 4px 6px; border-radius: 999px; }
+  .since b { font-weight: 600; font-size: .75rem; border-radius: 999px; padding: 2px 8px; }
+  .sky .since { align-self: flex-start; margin-bottom: auto; background: rgba(255,255,255,.06); color: #B9C0D6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+  .sky .since b { background: rgba(217,183,126,.16); color: var(--gold); }
+  .sky h1 { font-size: clamp(2.75rem, 8.4vw, 7rem); line-height: 1.08; letter-spacing: .02em; font-weight: 700; }
+  .sky h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+  .sky h1 .ln > span { display: block; animation: rise 1.1s var(--ease-out) both; }
+  .sky h1 .ln:nth-child(2) > span { animation-delay: .18s; color: var(--gold); }
+  @keyframes rise { from { transform: translateY(105%); } }
+  .sky .rule { height: 1px; width: 0; background: linear-gradient(90deg, var(--gold), rgba(217,183,126,0)); margin-top: clamp(20px, 3vw, 36px); animation: draw 1.6s var(--ease-out) .5s forwards; }
+  @keyframes draw { to { width: min(46%, 520px); } }
+  .sky .down { position: absolute; right: clamp(28px, 5vw, 72px); bottom: clamp(28px, 5vw, 72px); width: 1px; height: 64px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .sky .down::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--gold); animation: drip 2.4s var(--ease-out) infinite; }
+  @keyframes drip { to { top: 100%; } }
 
-  /* ---------- 产品一行小标签（学 Claude 的“在哪里用”那排）喵～ ---------- */
-  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: clamp(56px, 8vw, 96px); }
-  .chips .cap { width: 100%; text-align: center; font-size: .875rem; color: var(--mute); margin-bottom: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); font-size: .875rem; font-weight: 500; }
-  .chip svg { width: 16px; height: 16px; color: var(--gold-text); }
-  .chip small { color: var(--mute); font-weight: 400; }
+  /* ---------- 关于：一大段字，旁边只留一个小标签喵～ ---------- */
+  .about { display: grid; grid-template-columns: 180px 1fr; gap: clamp(24px, 5vw, 72px); padding-block: clamp(80px, 12vw, 168px); }
+  .cap { font-size: .8125rem; letter-spacing: .24em; color: var(--gold-text); padding-top: .9em; }
+  .about p { font-family: var(--serif); font-weight: 700; font-size: clamp(1.625rem, 3.6vw, 2.875rem); line-height: 1.5; letter-spacing: .01em; text-wrap: pretty; max-width: 22em; }
 
-  /* ---------- 段落：小线条图标 + 居中宋体标题喵～ ---------- */
-  .section { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
-  .section.tint { background: var(--paper-2); border-top: 0; }
-  .head { text-align: center; max-width: 640px; margin: 0 auto; }
-  .glyph { width: 52px; height: 52px; margin: 0 auto 18px; color: var(--ink); }
-  .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-out) .1s; }
-  .glyph.in path, .glyph.in rect, .glyph.in circle, .glyph.in line, .glyph.in polyline { stroke-dashoffset: 0; }
-  .head h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; }
-  .head p { color: var(--mute); font-size: 1.0625rem; margin-top: 14px; text-wrap: pretty; }
+  /* ---------- 三件事：描边大数字 ---------- */
+  .tint { background: var(--paper-2); }
+  .beliefs { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(64px, 9vw, 120px); }
+  .belief { padding: 0 clamp(20px, 3vw, 44px); border-left: 1px solid #D8D4CA; }
+  .belief:first-child { border-left: 0; padding-left: 0; }
+  .belief .no { font-family: var(--serif); font-weight: 700; font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px #B9A27A; font-variant-numeric: lining-nums; }
+  .belief h3 { font-size: 1.5rem; margin: 18px 0 8px; }
+  .belief p { color: var(--mute); max-width: 17em; }
+  .beliefs-cap { padding-top: clamp(64px, 9vw, 120px); }
 
-  /* 产品三张卡，每张里面放一个小界面示意喵～ */
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; max-width: 1040px; margin-inline: auto; }
-  .prod { display: flex; flex-direction: column; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease-out); }
-  .prod .shot { height: 180px; background: var(--paper); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
-  .prod .txt { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-  .prod .tag { align-self: flex-start; font-size: .75rem; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--paper); color: var(--mute); }
-  .prod .tag.live { background: #E6F2EB; color: var(--green); }
-  .prod h3 { font-size: 1.375rem; margin: 12px 0 6px; font-weight: 700; letter-spacing: -.01em; }
-  .prod p { color: var(--mute); font-size: .9375rem; flex: 1; }
-  .prod .more { margin-top: 16px; font-weight: 500; font-size: .9375rem; display: inline-flex; align-items: center; gap: 4px; }
-  .prod .more svg { width: 14px; height: 14px; transition: transform .25s var(--ease-out); }
+  /* ---------- 作品：大字一行一件，移上去往右滑、金线展开喵～ ---------- */
+  .works { padding-block: clamp(80px, 12vw, 160px) clamp(40px, 6vw, 72px); }
+  .works .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin-bottom: clamp(24px, 4vw, 48px); }
+  .works .top h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; }
+  .works .top p { color: var(--mute); }
+  .work { position: relative; display: grid; grid-template-columns: 56px 1fr auto 28px; gap: clamp(12px, 3vw, 32px); align-items: center; padding: clamp(22px, 3.4vw, 40px) 0; border-top: 1px solid var(--line); }
+  .work:last-of-type { border-bottom: 1px solid var(--line); }
+  .work::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+  .work .n { font: 500 .8125rem/1 var(--mono); color: var(--mute); }
+  .work .name { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.1; letter-spacing: .01em; transition: transform .5s var(--ease-out), color .3s; }
+  .work .desc { color: var(--mute); font-size: .9375rem; text-align: right; max-width: 15em; }
+  .work svg { width: 22px; height: 22px; color: var(--mute); transition: transform .4s var(--ease-out), color .3s; }
+  .work.soon .name { color: #9C998F; }
   @media (hover: hover) {
-    a.prod:hover { box-shadow: inset 0 0 0 1px #CDC9BF, 0 20px 40px -24px rgba(0,0,0,.18); transform: translateY(-2px); }
-    a.prod:hover .more svg { transform: translateX(3px); }
+    .work:hover::after { transform: scaleX(1); }
+    .work:hover .name { transform: translateX(14px); color: var(--navy); }
+    .work:hover svg { transform: translateX(6px); color: var(--gold-text); }
   }
-  /* Xenon 卡片：用真实卡面 Infinite 青屿，微微倾斜，鼠标移上去摆正喵～ */
-  .mini-card { width: 230px; height: auto; aspect-ratio: 1134 / 715; border-radius: 12px; transform: rotate(-5deg); box-shadow: 0 22px 34px -14px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.04); transition: transform .5s var(--ease-out); }
-  @media (hover: hover) { a.prod:hover .mini-card { transform: rotate(-1deg) translateY(-4px); } }
-  .tools { display: grid; grid-template-columns: repeat(3, 46px); gap: 8px; }
-  .tools span { width: 46px; height: 46px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; color: var(--mute); transition: background .4s, color .4s; }
-  .tools span svg { width: 20px; height: 20px; }
-  .tools span.on { background: var(--navy); color: var(--gold); box-shadow: none; }
-  /* XHTI Games 卡片：服务器地址牌，绿点表示已开放喵～ */
-  .server { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-content: center; justify-items: center; gap: 8px; }
-  .server b { font: 500 .875rem/1 var(--mono); color: var(--white); }
-  .server em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: .75rem; color: var(--gold); }
-  .server em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5CC98F; }
-  .video { width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(160deg, var(--navy-2), var(--navy)); display: grid; place-items: center; position: relative; }
-  .video i { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; color: var(--white); }
-  .video i svg { width: 14px; height: 14px; margin-left: 2px; }
-  .video em { position: absolute; left: 10px; top: 8px; font: 500 .625rem/1 var(--mono); font-style: normal; color: var(--gold); letter-spacing: .06em; }
-
-  /* 三列信念：短标题 + 一句话喵～ */
-  .beliefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 56px; }
-  .belief svg { width: 28px; height: 28px; color: var(--gold-text); }
-  .belief h3 { font-size: 1.25rem; margin: 14px 0 6px; }
-  .belief p { color: var(--mute); }
+  .works .all { margin-top: 32px; }
 
   /* 结尾一块深蓝，放完整标志喵～ */
   .closing { background: var(--navy); color: var(--white); border-radius: 28px; padding: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-bottom: clamp(56px, 8vw, 96px); }
@@ -206,125 +169,91 @@
   @media (max-width: 900px) {
     .links, .nav-cta { display: none; }
     .menu-btn { display: grid; }
-    .hero { grid-template-columns: 1fr; }
-    .hero .actions { max-width: none; }
-    .products, .beliefs { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 8px; }
+    .beliefs { grid-template-columns: 1fr; }
+    .belief { border-left: 0; padding: 28px 0; border-top: 1px solid #D8D4CA; }
+    .belief:first-child { border-top: 0; padding-top: 0; }
+    .work { grid-template-columns: 32px 1fr 20px; }
+    .work .desc { grid-column: 2; grid-row: 2; text-align: left; max-width: none; }
+    .work svg { grid-column: 3; grid-row: 1; }
     .closing { grid-template-columns: 1fr; }
     .closing img { order: -1; }
     .fcols { grid-template-columns: 1fr 1fr; }
     .fcols > :first-child { grid-column: 1 / -1; }
   }
-  @media (max-width: 560px) {
-    .toast { right: 10px; left: 10px; width: auto; top: auto; bottom: 12px; transform-origin: bottom center; transform: translateY(8px) scale(.97); }  /* 手机上从底部弹出，不挡住余额喵～ */
-  }
   @media (min-width: 901px) { .sheet { display: none; } }
-
   @media (prefers-reduced-motion: reduce) {
-    .enter, .app.play .row { animation: fade .3s ease both; }
+    .enter { animation: fade .3s ease both; }
+    .sky h1 .ln > span { animation: fade .3s ease both; }
+    .sky .rule { animation: none; width: min(46%, 520px); }
+    .sky .down::after { animation: none; }
     @keyframes fade { from { opacity: 0; } }
-    .reveal, .toast, .sheet { transform: none; }
-    .glyph path, .glyph rect, .glyph circle, .glyph line, .glyph polyline { stroke-dashoffset: 0; transition: none; }
+    .reveal, .sheet { transform: none; }
   }
-  @media (prefers-reduced-transparency: reduce) {
-    .nav, .sheet, .toast { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  }
+  @media (prefers-reduced-transparency: reduce) { .nav, .sheet { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 </style>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="logo" href="#top" aria-label="星晖科创 首页"><img src="/assets/logo_plain.svg" alt="星晖科创"></a>
-      <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#beliefs">关于</a></nav>
+      <nav class="links" aria-label="主导航"><div class="has-menu"><a class="menu-trigger" href="/products/" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu">产品<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a><div class="mega" id="pmenu"><div class="mega-in">
+        <a class="mi" href="/fetch/"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>XHTI Fetch</b><small>星晖下载，粘贴链接就能下</small></span></a>
+        <a class="mi" href="/games/"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg></span><span><b>XHTI Games</b><small>Minecraft 服务器，已开放</small></span></a>
+        <a class="mi" href="/products/#video"><span class="mi-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg></span><span><b>星晖视频</b><small>即将在 B 站更新</small></span></a>
+        <a class="mall" href="/products/">全部产品<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div></div></div><a href="#about">关于</a></nav>
       <div class="nav-cta"><a class="lang" data-lang href="/en/" hreflang="en" lang="en">English</a><a class="btn line" href="#contact">联系我们</a><a class="btn dark" href="/fetch/">下载 XHTI Fetch</a></div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="sheet"><div><span></span><span></span></div></button>
     </div>
   </header>
   <div class="sheet" id="sheet" aria-hidden="true">
-    <a href="#products">产品</a><a href="#beliefs">关于</a><a href="#contact">联系我们</a>
+    <a href="/products/">产品</a><a class="sub" href="/fetch/">XHTI Fetch</a><a class="sub" href="/games/">XHTI Games</a><a class="sub" href="/products/#video">星晖视频</a><a href="#about">关于</a><a href="#contact">联系我们</a>
     <a data-lang href="/en/" hreflang="en" lang="en">English</a>
     <a class="btn dark big" href="/fetch/">下载 XHTI Fetch</a>
   </div>
 
   <main id="top">
-    <section class="wrap hero">
-      <div>
-        <span class="since enter" style="--i:0"><b>Since 2024</b>星晖科创 XHTI</span>
-        <h1 class="serif enter" style="--i:1">循星光而行，<br>做长久的事。</h1>
-        <p class="lead enter" style="--i:2">星晖科创创立于 2024 年，是一间专注科技与创新的工作室。我们偏爱安静的节奏，以耐心打磨手边的数字作品与影像。</p>
-        <div class="actions enter" style="--i:3">
-          <a class="btn dark big" href="/fetch/">下载 XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-          <a class="btn line big" href="/games/">加入 Minecraft 服务器</a>
+    <div class="wrap">
+      <section class="sky" id="sky" aria-label="星空">
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <div class="inner">
+          <span class="since enter" style="--i:0"><b>Since 2024</b>星晖科创 XHTI</span>
+          <h1 class="serif"><span class="ln"><span>循星光而行，</span></span><span class="ln"><span>做长久的事。</span></span></h1>
+          <div class="rule" aria-hidden="true"></div>
         </div>
-      </div>
-
-      <figure class="app enter" style="--i:2" id="app" aria-label="XHTI Fetch 界面示意">
-        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>XHTI Fetch</span></div>
-        <div class="app-body" aria-hidden="true">
-          <div class="paste"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1"/></svg><span>https://dl.xhti.com.cn/mc/XHTI-LazyPack-1.21.1.zip</span><b>下载</b></div>
-          <div class="rows">
-            <div class="row" style="--i:0"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></div><div>XHTI-1.21.1.mrpack<small>17 MB · 已完成</small></div><div class="amt in">100%</div></div>
-            <div class="row" style="--i:1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M4.5 8l3.5 3.5L11.5 8M3.5 13.5h9"/></svg></div><div>XHTI-LazyPack-1.21.1.zip<small id="st">29 MB · 下载中</small><i class="bar"><u id="fill"></u></i></div><div class="amt" id="pct">38%</div></div>
-            <div class="row" style="--i:2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></div><div>XHTI-LazyPack-PCL-1.21.1-t1.zip<small>19.8 MB · 排队中</small></div><div class="amt">等待</div></div>
-          </div>
-        </div>
-        <div class="toast" id="toast" aria-hidden="true"><img src="/assets/icon_gold.svg" alt=""><div><b>XHTI Fetch</b><span>XHTI-LazyPack-1.21.1.zip 下载完成</span></div></div>
-      </figure>
-    </section>
-
-    <div class="wrap chips reveal">
-      <div class="cap">星晖旗下</div>
-      <a class="chip" href="/fetch/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg>XHTI Tools <small>XHTI Fetch 已发布</small></a>
-      <a class="chip" href="/games/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6"/></svg>XHTI Games <small>服务器已开放</small></a>
-      <a class="chip" href="#products"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.5v3l2.5-1.5z" fill="currentColor"/></svg>星晖视频 <small>即将推出</small></a>
+        <div class="down" aria-hidden="true"></div>
+      </section>
     </div>
 
-    <section class="section tint" id="products">
-      <div class="wrap">
-        <div class="head">
-          <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M26 7 L46 42 H6 Z"/><path pathLength="1" d="M26 18 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/><line pathLength="1" x1="12" y1="47" x2="40" y2="47"/></svg>
-          <h2 class="serif reveal" style="--i:1">作品与构想</h2>
-          <p class="reveal" style="--i:2">不求繁多，只愿每一件都经得起时间细看。</p>
-        </div>
-        <div class="products">
-          <a class="prod reveal" href="/fetch/" style="--i:0">
-            <div class="shot"><div class="tools" id="tools" aria-hidden="true">
-              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M20 19H3"/></svg></span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></span>
-            </div></div>
-            <div class="txt"><span class="tag live">首个工具已发布</span><h3>XHTI Tools</h3><p>星晖的工具系列。第一件是 XHTI Fetch（星晖下载）：粘贴链接就能下，内核自动挑选。</p><span class="more">了解 XHTI Fetch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-          </a>
-          <a class="prod reveal" href="/games/" style="--i:1">
-            <div class="shot"><div class="server" aria-hidden="true"><b>mc.xhti.com.cn</b><em>已开放</em></div></div>
-            <div class="txt"><span class="tag live">已开放</span><h3>XHTI Games</h3><p>星晖的游戏角落。首个是 Minecraft Java 版服务器，地址 mc.xhti.com.cn。</p><span class="more">下载整合包<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-          </a>
-          <div class="prod reveal" style="--i:2">
-            <div class="shot"><div class="video" aria-hidden="true"><em>BILIBILI · SOON</em><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg></i></div></div>
-            <div class="txt"><span class="tag">即将推出</span><h3>星晖视频</h3><p>未来在 B 站更新，以科普、MC 与无缝剪辑，安放好奇心。</p><span class="more">B 站见</span></div>
-          </div>
-        </div>
-      </div>
+    <section class="wrap about" id="about">
+      <div class="cap reveal">关于星晖</div>
+      <p class="reveal" style="--i:1">星晖科创创立于 2024 年，是一间专注科技与创新的工作室。我们偏爱安静的节奏，以耐心打磨手边的数字作品与影像。</p>
     </section>
 
-    <section class="section" id="beliefs">
+    <section class="tint" id="beliefs">
       <div class="wrap">
-        <div class="head">
-          <svg class="glyph reveal" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="17"/><path pathLength="1" d="M26 9 V4 M26 48 V43 M9 26 H4 M48 26 H43"/><path pathLength="1" d="M19 26.5 l5 5 9-10"/></svg>
-          <h2 class="serif reveal" style="--i:1">星晖的尺度</h2>
-          <p class="reveal" style="--i:2">2024 年起，一直放在心上的三件事。</p>
-        </div>
         <div class="beliefs">
-          <div class="belief reveal" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><h3 class="serif">器以致用</h3><p>让技术退居幕后，只把清晰、可靠与顺手留给使用它的人。</p></div>
-          <div class="belief reveal" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><h3 class="serif">常怀新意</h3><p>不困于惯例，也不盲从热潮，在试探与迭代中寻得新解。</p></div>
-          <div class="belief reveal" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg><h3 class="serif">久久为功</h3><p>相信时间的分量，不急于求成，把看不见的细处也一并照拂。</p></div>
+          <div class="belief reveal" style="--i:0"><div class="no" aria-hidden="true">01</div><h3 class="serif">器以致用</h3><p>让技术退居幕后，只把清晰、可靠与顺手留给使用它的人。</p></div>
+          <div class="belief reveal" style="--i:1"><div class="no" aria-hidden="true">02</div><h3 class="serif">常怀新意</h3><p>不困于惯例，也不盲从热潮，在试探与迭代中寻得新解。</p></div>
+          <div class="belief reveal" style="--i:2"><div class="no" aria-hidden="true">03</div><h3 class="serif">久久为功</h3><p>相信时间的分量，不急于求成，把看不见的细处也一并照拂。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="wrap" style="padding-top: clamp(56px, 8vw, 96px)">
+    <section class="wrap works" id="works">
+      <div class="top reveal">
+        <h2 class="serif">作品与构想</h2>
+        <p>不求繁多，只愿每一件都经得起时间细看。</p>
+      </div>
+      <a class="work reveal" href="/fetch/" style="--i:0"><span class="n">01</span><span class="name">XHTI Fetch</span><span class="desc">星晖下载，粘贴链接就能下</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="work reveal" href="/games/" style="--i:1"><span class="n">02</span><span class="name">XHTI Games</span><span class="desc">Minecraft 服务器，已开放</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="work soon reveal" href="/products/#video" style="--i:2"><span class="n">03</span><span class="name">星晖视频</span><span class="desc">即将在 B 站更新</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn line big all reveal" href="/products/">全部产品<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </section>
+
+    <section class="wrap" style="padding-top: clamp(24px, 4vw, 48px)">
       <div class="closing reveal">
         <div>
           <h2 class="serif">微光不喧，来日方长。</h2>
@@ -340,8 +269,8 @@
     <div class="wrap">
       <div class="fcols">
         <div><img src="/assets/logo_plain.svg" alt="星晖科创"><p>循星光而行，做长久的事。</p></div>
-        <div><h4>产品</h4><a href="/fetch/">XHTI Fetch</a><a href="/games/">XHTI Games</a><a href="#products">星晖视频</a></div>
-        <div><h4>了解</h4><a href="#beliefs">关于星晖</a><a href="https://xenon.xhti.com.cn">成员入口 · Xenon</a><p>B 站（即将开通）</p></div>
+        <div><h4>产品</h4><a href="/fetch/">XHTI Fetch</a><a href="/games/">XHTI Games</a><a href="/products/#video">星晖视频</a></div>
+        <div><h4>了解</h4><a href="#about">关于星晖</a><a href="https://xenon.xhti.com.cn">成员入口 · Xenon</a><p>B 站（即将开通）</p></div>
         <div><h4>联系</h4><a href="mailto:support@xhti.com.cn">support@xhti.com.cn</a></div>
       </div>
       <div class="legal"><span>© 2024–2026 星晖科创 XHTI</span><span>xhti.com.cn</span></div>
@@ -371,52 +300,66 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 
-  // 滚动进入（小图标也是这时候一笔一笔画出来）喵～
+  // 滚动进入喵～
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // Fetch 界面示意：第二个文件边下边涨，下完弹出完成通知，几秒后收起喵～
-  const app = document.getElementById('app');
-  const pct = document.getElementById('pct');
-  const fill = document.getElementById('fill');
-  const st = document.getElementById('st');
-  const toast = document.getElementById('toast');
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const setP = (n) => { pct.textContent = n + '%'; fill.style.width = n + '%'; };
-  const countTo = (from, to, ms) => new Promise((done) => {
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - t0) / ms, 1);
-      setP(Math.round(from + (to - from) * p));
-      p < 1 ? requestAnimationFrame(step) : done();
-    };
-    requestAnimationFrame(step);
-  });
-  const finish = () => { setP(100); st.textContent = '29 MB · 已完成'; pct.classList.add('in'); };
-  if (reduce) { app.classList.add('play'); finish(); }
-  else {
-    setP(38);
-    app.classList.add('play');
-    (async () => {
-      await wait(1100);
-      await countTo(38, 100, 2200);
-      finish();
-      toast.classList.add('show');
-      await wait(3200);
-      toast.classList.remove('show');
-    })();
+  // 星空：星星轻轻呼吸，随鼠标有一点远近视差；金色星座按顺序一笔笔连起来喵～
+  const sky = document.getElementById('sky');
+  const cv = document.getElementById('stars');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, stars = [], px = 0, py = 0, tx = 0, ty = 0, t0 = performance.now(), raf = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const NODES = { wide: [[.58,.2],[.67,.12],[.78,.18],[.85,.32],[.76,.46],[.65,.4],[.7,.62],[.86,.66]], narrow: [[.16,.2],[.34,.15],[.54,.2],[.7,.3],[.6,.42],[.4,.36],[.46,.52]] };
+  const EDGES = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[4,6],[6,7]];
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = sky.clientWidth; H = sky.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 5200) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(.4, 1.5), z: rnd(.2, 1), ph: rnd(0, 6.28), sp: rnd(.6, 1.8) }));
+    draw(performance.now());
+  };
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const draw = (now) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = (.35 + .65 * (.5 + .5 * Math.sin(s.ph + now * .001 * s.sp))) * (.4 + .6 * s.z);
+      ctx.fillStyle = `rgba(247,246,243,${reduce ? .6 * s.z : a})`;
+      ctx.beginPath(); ctx.arc(s.x + px * s.z * 16, s.y + py * s.z * 16, s.r, 0, 6.2832); ctx.fill();
+    }
+    const pts = (W < 700 ? NODES.narrow : NODES.wide).map(([x, y]) => [x * W + px * 10, y * H + py * 10]);
+    const edges = EDGES.filter(([a, b]) => a < pts.length && b < pts.length);
+    const total = reduce ? 1 : ease(Math.min((now - t0 - 600) / 4200, 1));
+    const per = 1 / edges.length;
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(217,183,126,.55)';
+    const reached = new Set([0]);
+    edges.forEach(([a, b], i) => {
+      const p = Math.max(0, Math.min((total - i * per) / per, 1));
+      if (p <= 0) return;
+      reached.add(a); if (p >= 1) reached.add(b);
+      ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]);
+      ctx.lineTo(pts[a][0] + (pts[b][0] - pts[a][0]) * p, pts[a][1] + (pts[b][1] - pts[a][1]) * p); ctx.stroke();
+    });
+    ctx.shadowColor = 'rgba(217,183,126,.9)'; ctx.shadowBlur = 14; ctx.fillStyle = '#E8C98F';
+    reached.forEach((i) => { ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 2.6, 0, 6.2832); ctx.fill(); });
+    ctx.shadowBlur = 0;
+  };
+  const loop = (now) => { px += (tx - px) * .06; py += (ty - py) * .06; draw(now); raf = requestAnimationFrame(loop); };
+  resize();
+  addEventListener('resize', resize);
+  if (!reduce) {
+    sky.addEventListener('pointermove', (e) => { const r = sky.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+    sky.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !raf) raf = requestAnimationFrame(loop);
+      else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(sky);
   }
-
-  // Tool 卡片里的小方块轮流亮，只在看得见时动喵～
-  const tools = [...document.querySelectorAll('#tools span')];
-  let ti = 0, tt = null;
-  if (!reduce) new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !tt) tt = setInterval(() => { ti = (ti + 1) % tools.length; tools.forEach((s, k) => s.classList.toggle('on', k === ti)); }, 1100);
-    else if (!e.isIntersecting && tt) { clearInterval(tt); tt = null; }
-  }).observe(document.getElementById('tools'));
 })();
 </script>
+<script src="/nav.js" defer></script>
 </body>
 </html>

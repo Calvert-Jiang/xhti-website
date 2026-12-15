@@ -1,0 +1,25 @@
+/* 顶栏“产品”悬浮菜单：各页共用，改这里全站生效喵～ */
+.has-menu { position: relative; display: flex; }
+.menu-trigger { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; transition: color .2s; }
+.menu-trigger svg { width: 12px; height: 12px; transition: transform .25s var(--ease-out); }
+.has-menu.open .menu-trigger { color: var(--ink); }
+.has-menu.open .menu-trigger svg { transform: rotate(180deg); }
+.mega { position: absolute; top: 100%; left: -18px; padding-top: 14px; z-index: 30; opacity: 0; transform: translateY(-6px); visibility: hidden;
+  transition: opacity .18s var(--ease-out), transform .22s var(--ease-out), visibility 0s .22s; }
+.has-menu.open .mega { opacity: 1; transform: none; visibility: visible; transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), visibility 0s; }
+.mega-in { width: 360px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.97); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -20px rgba(22,32,58,.28); }
+.mi { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; color: var(--ink); }
+.mi-ic { width: 40px; height: 40px; border-radius: 11px; background: var(--navy); color: var(--gold); display: grid; place-items: center; }
+.mi-ic svg { width: 20px; height: 20px; }
+.mi b { display: block; font-weight: 600; font-size: .9375rem; line-height: 1.35; }
+.mi small { display: block; color: var(--mute); font-size: .8125rem; line-height: 1.4; }
+.mall { display: flex; justify-content: space-between; align-items: center; margin: 4px 2px 0; padding: 12px 10px 8px; border-top: 1px solid var(--line); font-size: .875rem; font-weight: 500; color: var(--ink); }
+.mall svg { width: 14px; height: 14px; transition: transform .25s var(--ease-out); }
+@media (hover: hover) {
+  .mi:hover { background: var(--paper); }
+  .mall:hover { color: var(--gold-text); }
+  .mall:hover svg { transform: translateX(3px); }
+}
+.sheet a.sub { min-height: 44px; padding-left: 20px; font-size: 1rem; font-weight: 400; color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .mega, .has-menu.open .mega { transform: none; transition: opacity .15s, visibility 0s; } }
+@media (prefers-reduced-transparency: reduce) { .mega-in { background: var(--white); } }
