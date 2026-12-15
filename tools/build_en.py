@@ -44,7 +44,7 @@ T = {
   '19.8 MB · 排队中': '19.8 MB · Queued',
   '等待': 'Waiting',
   'XHTI-LazyPack-1.21.1.zip 下载完成': 'XHTI-LazyPack-1.21.1.zip finished',
-  '成员入口 · Xenon': 'Members · Xenon',
+  '员工入口': 'Staff sign-in',
   '星晖科创 XHTI — 循星光而行，做长久的事': 'Xinghui XHTI — Follow the starlight, build what lasts',
   '星晖科创 XHTI 是创立于 2024 年的科技与创新工作室。旗下涵盖工具系列 XHTI Tools（首个工具 XHTI Fetch 星晖下载）、XHTI Games 与星晖视频，以耐心打磨作品。': 'Xinghui Technology Innovation (XHTI) is a studio founded in 2024, home of the XHTI Tools series (starting with XHTI Fetch), XHTI Games and Xinghui Video.',
   '登录 Xenon': 'Sign in to Xenon',
